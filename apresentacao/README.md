@@ -17,8 +17,8 @@ mostra o trecho real de `src/` à esquerda e as decisões de projeto à direita
 | 9 | Entrada e saída | invariante do saldo | Agnaldo | ~1min15 |
 | 10 | Consultas | import local contra ciclo | Patrick | ~1min15 |
 | 11 | Relatório e complexidade | tabela O(1)/O(n) | Patrick | ~1min15 |
-| 12 | Testes | execução real via stdin | Agnaldo | ~1min |
-| 13 | Próximos passos | propostas de refatoração | Eduardo | ~1min15 |
+| 12 | Testes | método + os 12 cenários (entrada → esperado) | Agnaldo | ~1min15 |
+| 13 | Próximos passos | SQLite, pytest, ambientes dev/prod, CI | Eduardo | ~1min30 |
 | 14 | Conclusão | conceito → onde está no código | Todos | ~45s |
 
 A divisão de quem fala é uma sugestão; as notas de cada tela (com perguntas

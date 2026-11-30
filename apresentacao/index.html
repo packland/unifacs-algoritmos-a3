@@ -448,86 +448,167 @@
       }
 
       /* ---------- testes ---------- */
-      .tests {
+      .method {
+        list-style: none;
         display: grid;
-        grid-template-columns: 1fr 620px;
-        gap: 64px;
-        align-items: start;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 36px;
+        counter-reset: m;
       }
-      .stats {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        border-top: 1px solid var(--line);
+      .method li {
+        position: relative;
+        padding: 14px 0 0 44px;
+        border-top: 2px solid var(--ink);
+        counter-increment: m;
       }
-      .stat {
-        padding: 20px 20px 20px 0;
-        border-bottom: 1px solid var(--line);
+      .method li::before {
+        content: counter(m);
+        position: absolute;
+        left: 0;
+        top: 14px;
+        font: 400 30px/1 "EB Garamond", serif;
+        color: var(--coral);
       }
-      .stat:nth-child(odd) {
-        border-right: 1px solid var(--line);
-      }
-      .stat:nth-child(even) {
-        padding-left: 28px;
-      }
-      .stat .fig {
-        font: 400 84px/1 "EB Garamond", serif;
-        letter-spacing: -0.03em;
-      }
-      .stat .unit {
+      .method b {
         display: block;
-        margin-top: 8px;
-        font: 400 17px/1 "JetBrains Mono", monospace;
-        letter-spacing: 0.13em;
+        font: 700 22px/1.3 "Inter", sans-serif;
+      }
+      .method span {
+        display: block;
+        margin-top: 4px;
+        font: 400 20px/1.4 "Inter", sans-serif;
+        color: var(--body);
+      }
+      .method code {
+        color: var(--coral-ink);
+      }
+      .cases {
+        width: 100%;
+        margin-top: 30px;
+        border-collapse: collapse;
+      }
+      .cases th {
+        padding: 0 16px 8px 0;
+        text-align: left;
+        font: 400 15px/1 "JetBrains Mono", monospace;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
         color: var(--muted);
       }
-      .stat .cap {
-        margin-top: 8px;
-        font: 400 21px/1.4 "Inter", sans-serif;
+      .cases td {
+        padding: 7px 16px 7px 0;
+        border-top: 1px solid var(--line);
+        font: 400 20px/1.3 "Inter", sans-serif;
         color: var(--body);
+        vertical-align: top;
       }
-      .tests .note {
-        margin-top: 22px;
-        font: 400 22px/1.45 "Inter", sans-serif;
-        color: var(--body);
+      .cases tr.grp td {
+        border-top: 1px solid rgba(20, 20, 19, 0.4);
+      }
+      .cases td.t {
+        width: 170px;
+        font: 400 16px/1.7 "JetBrains Mono", monospace;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--coral-ink);
+      }
+      .cases td:nth-last-child(5) {
+        width: 52px;
+        font: 400 17px/1.55 "JetBrains Mono", monospace;
+        color: var(--muted);
+      }
+      .cases td:nth-last-child(4) {
+        width: 330px;
+        color: var(--ink);
+      }
+      .cases td:nth-last-child(3) {
+        width: 420px;
+        font: 400 18px/1.45 "JetBrains Mono", monospace;
+      }
+      .cases td.ok {
+        width: 30px;
+        padding-right: 0;
+        text-align: right;
+        color: #4f7a3a;
       }
 
       /* ---------- próximos passos ---------- */
-      .steps {
-        list-style: none;
-        counter-reset: step;
-      }
-      .steps li {
+      .cards {
         display: grid;
-        grid-template-columns: 50px 1fr;
-        gap: 10px;
-        padding: 13px 0;
-        border-top: 1px solid var(--line);
-        counter-increment: step;
+        grid-template-columns: 1fr 1fr;
+        grid-auto-rows: 1fr;
+        gap: 22px 28px;
+        padding-bottom: 22px;
       }
-      .steps li:last-child {
-        border-bottom: 1px solid var(--line);
+      .card {
+        display: flex;
+        flex-direction: column;
+        padding: 22px 28px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: #fff;
       }
-      .steps li::before {
-        content: counter(step, decimal-leading-zero);
-        font: 400 18px/1.7 "JetBrains Mono", monospace;
+      .card h3 {
+        display: flex;
+        align-items: baseline;
+        gap: 14px;
+        font: 400 36px/1.1 "EB Garamond", serif;
+      }
+      .card h3 span {
+        font: 400 17px/1 "JetBrains Mono", monospace;
         color: var(--coral);
       }
-      .steps b {
-        display: block;
-        font: 700 23px/1.35 "Inter", sans-serif;
-      }
-      .steps span {
-        display: block;
-        margin-top: 2px;
-        font: 400 20px/1.4 "Inter", sans-serif;
+      .card h3 em {
+        margin-left: auto;
+        font: 400 17px/1 "JetBrains Mono", monospace;
+        font-style: normal;
+        letter-spacing: 0.06em;
         color: var(--muted);
       }
-      .steps code {
+      .card dl {
+        margin-top: 14px;
+        display: grid;
+        grid-template-columns: 92px 1fr;
+        row-gap: 8px;
+      }
+      .card dt {
+        font: 400 16px/1.85 "JetBrains Mono", monospace;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .card dd {
+        font: 400 22px/1.4 "Inter", sans-serif;
+        color: var(--body);
+      }
+      .card dd code {
         color: var(--coral-ink);
       }
-      .proposal {
-        margin-bottom: 12px;
+      .card pre {
+        margin-top: auto;
+        padding: 16px 20px;
+        border-radius: 8px;
+        background: var(--navy);
+        font: 400 18px/1.5 "JetBrains Mono", monospace;
+        color: rgba(250, 249, 245, 0.93);
+        white-space: pre;
+        overflow: hidden;
+      }
+      .card dl + pre {
+        margin-top: 18px;
+      }
+      .card .kw {
+        color: var(--coral);
+      }
+      .card .ok {
+        color: #b9d3a6;
+      }
+      .card .dim {
+        color: rgba(250, 249, 245, 0.5);
+      }
+      .card .cm {
+        color: rgba(250, 249, 245, 0.42);
+        font-style: italic;
       }
 
       /* ---------- conceitos → onde ---------- */
@@ -718,11 +799,11 @@
           },
           {
             "sceneId": "testes",
-            "notes": "AGNALDO (~1min). Os testes rodaram o programa de verdade, com as entradas passadas pela entrada padrão. À esquerda, a execução real do teste 7: saída de 50 com saldo 3 é bloqueada e o CSV não muda. 12 cenários, todos aprovados. Ser honesto: são manuais; automatizar é o próximo passo."
+            "notes": "AGNALDO (~1min15). Primeiro o método: uma cópia do CSV com os produtos 101 a 106, o programa real rodando e as respostas enviadas em sequência; conferimos a mensagem na tela e o CSV depois. Depois a tabela: 3 normais, 3 alternativos, 6 excepcionais, todos aprovados. Destacar o 07: saída de 50 com saldo 3 é bloqueada e o saldo continua 3. Ser honesto: foram manuais; automatizar é o primeiro próximo passo."
           },
           {
             "sceneId": "proximos",
-            "notes": "EDUARDO (~1min15). Próximos passos pensados no código: tirar a duplicação com um ler_inteiro; escrita atômica com arquivo temporário e replace; histórico com uma classe Movimentacao; trocar CSV por SQLite sem mexer no Estoque, porque ele só conhece a interface; testes com pytest e monkeypatch no input. Os dois trechos à direita são propostas, não estão no código."
+            "notes": "EDUARDO (~1min30). Quatro melhorias grandes, não ajustes. SQLite: transações e consultas, e como o Estoque só conhece a interface do armazenamento, só a montagem no main.py muda. pytest: os 12 cenários viram código; monkeypatch simula o input. Ambientes isolados: venv, requirements.txt e o caminho do banco por variável de ambiente, para teste nunca tocar dado real. CI: o repositório já usa GitHub Actions; basta um workflow que rode o pytest a cada push e PR. Ordem sugerida, se perguntarem: testes primeiro (são a rede de segurança para migrar o banco), depois ambientes, CI e por fim o SQLite. Também no radar: interface web ou API e histórico de movimentações."
           },
           {
             "sceneId": "encerramento",
@@ -1368,38 +1449,35 @@ exibir_produto(produto)
     >
       <header>
         <p class="kicker anim"><span class="spike">✱</span> Testes <span class="who">Agnaldo</span></p>
-        <h2 class="title anim">O programa real, com entradas roteirizadas</h2>
+        <h2 class="title anim">Como testamos: 12 cenários no programa real</h2>
       </header>
 
-      <div class="body tests">
-        <div class="anim">
-          <div class="code">
-            <div class="code-bar"><span>teste 7 · saída maior que o saldo</span><span>execução real</span></div>
-            <pre><span class="dim">$</span> printf <span class="ok">'4\n102\n50\n0\n'</span> | python src/main.py
-<span class="dim">…</span>
-Escolha uma opção: Código do produto: Quantidade de saída:
-<span class="kw">Quantidade insuficiente para esta saída</span>
-<span class="dim">…</span>
-Escolha uma opção: Encerrando o sistema...
+      <div class="body">
+        <ol class="method anim">
+          <li><b>Base conhecida</b><span>Uma cópia do <code>produtos.csv</code> com os produtos 101 a 106.</span></li>
+          <li><b>Programa de verdade</b><span><code>python src/main.py</code>, com as respostas de cada pergunta enviadas em sequência.</span></li>
+          <li><b>Duas conferências</b><span>A mensagem na tela e o conteúdo do CSV depois da operação.</span></li>
+        </ol>
 
-<span class="dim">$</span> git diff --stat dados/
-<span class="cm"># (vazio: o CSV não mudou)</span></pre>
-          </div>
-          <p class="note">
-            Cada linha do <code>printf</code> responde a um <code>input()</code>: opção 4, produto 102,
-            quantidade 50, sair. O Mouse USB tem saldo 3.
-          </p>
-        </div>
-
-        <div class="anim">
-          <div class="stats">
-            <div class="stat"><div class="fig">3</div><span class="unit">normais</span><p class="cap">Cadastro, entrada, saída.</p></div>
-            <div class="stat"><div class="fig">3</div><span class="unit">alternativos</span><p class="cap">Busca por nome, relatório, listagem.</p></div>
-            <div class="stat"><div class="fig">6</div><span class="unit">excepcionais</span><p class="cap">“abc”, negativos, repetido, inexistente.</p></div>
-            <div class="stat"><div class="fig coral">12/12</div><span class="unit">aprovados</span><p class="cap">E o CSV final bate com a listagem.</p></div>
-          </div>
-          <p class="note">Manuais, sem framework de testes: automatizar é o próximo passo.</p>
-        </div>
+        <table class="cases anim">
+          <thead>
+            <tr><th>Tipo</th><th>#</th><th>Cenário</th><th>Entrada</th><th>Esperado e obtido</th><th></th></tr>
+          </thead>
+          <tbody>
+            <tr class="grp"><td rowspan="3" class="t">Normal</td><td>01</td><td>Cadastro válido</td><td>código 201, “Monitor”, 8, mín. 3</td><td>Cadastrado; linha nova no CSV</td><td class="ok">✓</td></tr>
+            <tr><td>02</td><td>Entrada</td><td>produto 101, +10</td><td>Saldo 12 → 22</td><td class="ok">✓</td></tr>
+            <tr><td>03</td><td>Saída com saldo</td><td>produto 101, −5</td><td>Saldo 22 → 17</td><td class="ok">✓</td></tr>
+            <tr class="grp"><td rowspan="3" class="t">Alternativo</td><td>04</td><td>Consulta por nome</td><td>“Mouse USB”</td><td>Produto 102 com alerta de estoque baixo</td><td class="ok">✓</td></tr>
+            <tr><td>05</td><td>Relatório</td><td>opção 7</td><td>Só os produtos 102 e 104</td><td class="ok">✓</td></tr>
+            <tr><td>06</td><td>Listagem × arquivo</td><td>opção 5</td><td>Quantidades iguais às do CSV</td><td class="ok">✓</td></tr>
+            <tr class="grp"><td rowspan="6" class="t">Excepcional</td><td>07</td><td>Saída maior que o saldo</td><td>produto 102 (saldo 3), −50</td><td>“Quantidade insuficiente…”; saldo fica 3</td><td class="ok">✓</td></tr>
+            <tr><td>08</td><td>Quantidade não numérica</td><td>“abc”</td><td>“Quantidade inválida”</td><td class="ok">✓</td></tr>
+            <tr><td>09</td><td>Entrada negativa</td><td>produto 101, −2</td><td>“Quantidade inválida”</td><td class="ok">✓</td></tr>
+            <tr><td>10</td><td>Código repetido</td><td>código 101</td><td>“Produto já cadastrado”</td><td class="ok">✓</td></tr>
+            <tr><td>11</td><td>Nome vazio</td><td>código 202, nome “”</td><td>“Nome do produto inválido”</td><td class="ok">✓</td></tr>
+            <tr><td>12</td><td>Produto inexistente</td><td>consulta 999</td><td>“Produto não encontrado”</td><td class="ok">✓</td></tr>
+          </tbody>
+        </table>
       </div>
 
       <footer class="footer">
@@ -1421,37 +1499,54 @@ Escolha uma opção: Encerrando o sistema...
     >
       <header>
         <p class="kicker anim"><span class="spike">✱</span> Próximos passos <span class="who">Eduardo</span></p>
-        <h2 class="title anim">O que mudaríamos no código</h2>
+        <h2 class="title anim">De trabalho de disciplina a software de verdade</h2>
       </header>
 
-      <div class="body cs">
-        <ol class="steps anim">
-          <li><div><b>Tirar a duplicação</b><span>Um <code>ler_inteiro()</code> para cadastro, entrada e saída; entrada e saída viram um só <code>_movimentar()</code>.</span></div></li>
-          <li><div><b>Escrita atômica</b><span>Gravar num <code>.tmp</code> e trocar com <code>replace()</code>: o arquivo nunca fica pela metade.</span></div></li>
-          <li><div><b>Histórico de movimentações</b><span>Uma <code>@dataclass Movimentacao</code> com data, tipo e quantidade, num arquivo próprio.</span></div></li>
-          <li><div><b>SQLite sem mexer no <code>Estoque</code></b><span>Outra classe com <code>carregar</code>, <code>salvar</code> e <code>buscar</code>. Só a linha de montagem do <code>main.py</code> muda.</span></div></li>
-          <li><div><b>Testes com pytest</b><span>Os métodos já devolvem <code>True</code>/<code>False</code>; <code>monkeypatch</code> simula o <code>input()</code>.</span></div></li>
-        </ol>
+      <div class="body cards anim">
+        <article class="card">
+          <h3><span>01</span>Banco de dados <em>SQLite</em></h3>
+          <dl>
+            <dt>Hoje</dt><dd>O CSV é reescrito inteiro a cada operação, sem transação.</dd>
+            <dt>Depois</dt><dd>Tabelas <code>produto</code> e <code>movimentacao</code>, <code>commit</code>/<code>rollback</code>, sem limite fixo.</dd>
+          </dl>
+          <pre><span class="cm"># só a montagem muda; o Estoque continua igual</span>
+estoque = Estoque(ArmazenamentoSQLite(<span class="ok">"estoque.db"</span>))</pre>
+        </article>
 
-        <div class="anim">
-          <p class="label proposal">Proposta · não está no código</p>
-          <div class="code">
-            <div class="code-bar"><span>ler_inteiro</span><span>remove ~40 linhas</span></div>
-            <pre><span class="kw">def</span> ler_inteiro(mensagem):
-    <span class="kw">try</span>:
-        <span class="kw">return</span> int(input(mensagem))
-    <span class="kw">except</span> (ValueError, EOFError):
-        <span class="kw">return</span> <span class="dim">None</span></pre>
-          </div>
-          <div class="code">
-            <div class="code-bar"><span>salvar atômico</span><span>pathlib</span></div>
-            <pre><span class="kw">def</span> salvar(self):
-    tmp = self.caminho.with_suffix(<span class="ok">".tmp"</span>)
-    <span class="kw">with</span> tmp.open(<span class="ok">"w"</span>, …) <span class="kw">as</span> arquivo:
-        <span class="cm"># … mesmo código de hoje</span>
-    tmp.replace(self.caminho)</pre>
-          </div>
-        </div>
+        <article class="card">
+          <h3><span>02</span>Testes automatizados <em>pytest</em></h3>
+          <dl>
+            <dt>Hoje</dt><dd>Os 12 cenários foram conferidos à mão.</dd>
+            <dt>Depois</dt><dd>Os 12 viram código e rodam em segundos a cada mudança.</dd>
+          </dl>
+          <pre><span class="kw">def</span> test_saida_maior_que_saldo(estoque, monkeypatch):
+    respostas = iter([<span class="ok">"102"</span>, <span class="ok">"50"</span>])
+    monkeypatch.setattr(<span class="ok">"builtins.input"</span>, <span class="kw">lambda</span> _: next(respostas))
+    <span class="kw">assert</span> estoque.registrar_saida() <span class="kw">is</span> <span class="dim">False</span></pre>
+        </article>
+
+        <article class="card">
+          <h3><span>03</span>Ambientes isolados <em>dev × prod</em></h3>
+          <dl>
+            <dt>Hoje</dt><dd>Caminho do CSV fixo; para testar, copiamos o arquivo.</dd>
+            <dt>Depois</dt><dd><code>venv</code> + <code>requirements.txt</code>; cada ambiente usa o seu banco.</dd>
+          </dl>
+          <pre>ARQUIVO = os.environ.get(<span class="ok">"ESTOQUE_DB"</span>, <span class="ok">"dados/dev.db"</span>)
+
+<span class="dim">$</span> ESTOQUE_DB=/srv/estoque/prod.db python src/main.py</pre>
+        </article>
+
+        <article class="card">
+          <h3><span>04</span>Integração contínua <em>GitHub Actions</em></h3>
+          <dl>
+            <dt>Hoje</dt><dd>O repositório já usa Actions, mas nada roda os testes.</dd>
+            <dt>Depois</dt><dd>Todo push e PR roda o pytest; só entra na <code>main</code> se passar.</dd>
+          </dl>
+          <pre><span class="kw">on</span>: [push, pull_request]
+<span class="kw">steps</span>:
+  - <span class="kw">uses</span>: actions/setup-python@v5
+  - <span class="kw">run</span>: pip install pytest &amp;&amp; pytest</pre>
+        </article>
       </div>
 
       <footer class="footer">
