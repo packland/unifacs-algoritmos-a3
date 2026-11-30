@@ -1,26 +1,28 @@
 # Apresentação final — Sistema de Controle de Estoque
 
-Deck de 12 slides (16:9) para uma apresentação de ~15 minutos do trabalho
-inteiro: o problema, a solução, os módulos, os testes e os próximos passos. O
-conteúdo vem de `docs/relatorio-final.md` e do código em `src/`.
+Deck de 14 slides (16:9) para ~15 minutos, focado no código: cada tela técnica
+mostra o trecho real de `src/` à esquerda e as decisões de projeto à direita
+(por que assim, quanto custa, onde é fraco). Base: `docs/relatorio-final.md`.
 
-| # | Tela | Quem apresenta | Tempo |
-|---|---|---|---|
-| 1 | Abertura | Eduardo | ~45s |
-| 2 | O problema | Eduardo | ~1min |
-| 3 | A solução (menu) | Eduardo | ~1min |
-| 4 | Módulos | Eduardo | ~1min |
-| 5 | Como as peças se encaixam (POO) | Eduardo | ~1min |
-| 6 | Módulos 1 e 5 · Cadastro e persistência | Eduardo | ~1min30 |
-| 7 | Módulo 2 · Movimentações | Agnaldo | ~1min30 |
-| 8 | Validações e erros | Agnaldo | ~1min |
-| 9 | Módulos 3 e 4 · Consultas e relatório | Patrick | ~1min30 |
-| 10 | Testes | Patrick | ~1min30 |
-| 11 | Limitações e próximos passos | Patrick | ~1min30 |
-| 12 | Conclusão e perguntas | Todos | ~1min |
+| # | Tela | Código | Quem | Tempo |
+|---|---|---|---|---|
+| 1 | Abertura | — | Patrick | ~30s |
+| 2 | Problema e solução | menu real | Patrick | ~1min |
+| 3 | Estrutura do código | diagrama dos 5 arquivos | Patrick | ~1min |
+| 4 | Programa principal | `main.py` · `match`, `Path(__file__)` | Eduardo | ~1min |
+| 5 | Estruturas de dados | `Produto`, dicionário, cópia rasa | Eduardo | ~1min15 |
+| 6 | Persistência | `carregar` / `salvar` | Eduardo | ~1min15 |
+| 7 | Cadastro | cláusulas de guarda | Eduardo | ~1min15 |
+| 8 | Busca sequencial | pseudocódigo × Python, armadilha do −1 | Agnaldo | ~1min15 |
+| 9 | Entrada e saída | invariante do saldo | Agnaldo | ~1min15 |
+| 10 | Consultas | import local contra ciclo | Patrick | ~1min15 |
+| 11 | Relatório e complexidade | tabela O(1)/O(n) | Patrick | ~1min15 |
+| 12 | Testes | execução real via stdin | Agnaldo | ~1min |
+| 13 | Próximos passos | propostas de refatoração | Eduardo | ~1min15 |
+| 14 | Conclusão | conceito → onde está no código | Todos | ~45s |
 
-A divisão de quem fala é uma sugestão; as notas de cada tela ficam no bloco
-`application/hyperframes-slideshow+json` dentro do `index.html`.
+A divisão de quem fala é uma sugestão; as notas de cada tela (com perguntas
+prováveis) ficam no bloco `application/hyperframes-slideshow+json` do `index.html`.
 
 ## Dois jeitos de abrir
 
@@ -44,6 +46,6 @@ Meet/Zoom.
 
 ## Arquivos
 
-- `index.html` — os 12 slides, estilos, notas e o passador do modo direto.
+- `index.html` — os 14 slides, estilos, notas e o passador do modo direto.
 - `assets/fonts/` — EB Garamond, Inter e JetBrains Mono (com as licenças OFL).
 - `vendor/` — GSAP e o runtime do HyperFrames, para funcionar offline.

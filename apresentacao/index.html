@@ -274,134 +274,28 @@
         color: var(--muted);
       }
 
-      /* ---------- 02 problema ---------- */
-      .pains {
-        list-style: none;
+      /* ---------- 02 problema e solução ---------- */
+      .ps {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 34px;
-      }
-      .pains li {
-        border-top: 2px solid var(--ink);
-        padding-top: 18px;
-      }
-      .pains .n {
-        font: 400 18px/1 "JetBrains Mono", monospace;
-        letter-spacing: 0.1em;
-        color: var(--coral);
-      }
-      .pains b {
-        display: block;
-        margin-top: 12px;
-        font: 400 40px/1.1 "EB Garamond", serif;
-      }
-      .pains small {
-        display: block;
-        margin-top: 10px;
-        font: 400 24px/1.4 "Inter", sans-serif;
-        color: var(--muted);
-      }
-      .needs {
-        margin-top: 64px;
-        display: grid;
-        grid-template-columns: 420px 1fr;
-        gap: 56px;
-        padding-top: 28px;
-        border-top: 1px solid var(--line);
-      }
-      .needs .who-box p:not(.label) {
-        margin-top: 14px;
-        font: 400 40px/1.15 "EB Garamond", serif;
-      }
-      .needs .dash {
-        columns: 2;
-        column-gap: 56px;
-      }
-      .needs .dash li {
-        break-inside: avoid;
-      }
-
-      /* ---------- 03 solução ---------- */
-      .solution {
-        display: grid;
-        grid-template-columns: 820px 1fr;
+        grid-template-columns: 1fr 760px;
         gap: 72px;
         align-items: start;
       }
-      .solution .code pre {
-        font-size: 25px;
+      .ps .dash {
+        margin-top: 18px;
+      }
+      .ps .dash li {
+        font-size: 27px;
+      }
+      .ps .label + .dash {
+        margin-bottom: 34px;
+      }
+      .ps .code pre {
+        font-size: 24px;
         line-height: 1.6;
       }
-      .wins {
-        list-style: none;
-      }
-      .wins li {
-        padding: 22px 0;
-        border-top: 1px solid var(--line);
-      }
-      .wins li:last-child {
-        border-bottom: 1px solid var(--line);
-      }
-      .wins b {
-        display: block;
-        font: 400 36px/1.15 "EB Garamond", serif;
-      }
-      .wins span {
-        display: block;
-        margin-top: 6px;
-        font: 400 24px/1.4 "Inter", sans-serif;
-        color: var(--muted);
-      }
 
-      /* ---------- 04 módulos ---------- */
-      .mods {
-        width: 100%;
-        border-collapse: collapse;
-      }
-      .mods th {
-        padding: 0 0 12px;
-        text-align: left;
-        font: 400 18px/1 "JetBrains Mono", monospace;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .mods td {
-        padding: 19px 24px 19px 0;
-        border-top: 1px solid var(--line);
-        vertical-align: top;
-        font: 400 27px/1.3 "Inter", sans-serif;
-        color: var(--body);
-      }
-      .mods tr:last-child td {
-        border-bottom: 1px solid var(--line);
-      }
-      .mods .m {
-        width: 430px;
-        color: var(--ink);
-      }
-      .mods .m small {
-        display: block;
-        font: 400 17px/1.6 "JetBrains Mono", monospace;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        color: var(--coral);
-      }
-      .mods .f {
-        width: 400px;
-        font: 400 23px/1.45 "JetBrains Mono", monospace;
-        color: var(--ink);
-      }
-      .mods .p {
-        width: 220px;
-        padding-right: 0;
-        text-align: right;
-        font: 400 22px/1.5 "JetBrains Mono", monospace;
-        letter-spacing: 0.04em;
-        color: var(--muted);
-      }
-
-      /* ---------- 05 arquitetura ---------- */
+      /* ---------- 03 estrutura ---------- */
       .arch {
         display: grid;
         grid-template-columns: 1fr 56px 1fr 56px 1fr 56px 1fr;
@@ -420,9 +314,18 @@
         color: var(--cream);
       }
       .box .file {
+        display: flex;
+        justify-content: space-between;
         font: 400 18px/1 "JetBrains Mono", monospace;
         letter-spacing: 0.06em;
+        color: var(--coral-ink);
+      }
+      .box.dark .file {
         color: var(--coral);
+      }
+      .box .file em {
+        font-style: normal;
+        color: var(--muted);
       }
       .box h3 {
         margin-top: 12px;
@@ -456,233 +359,196 @@
         font: 400 17px/1 "JetBrains Mono", monospace;
         letter-spacing: 0.06em;
       }
-      .oop {
-        margin-top: 46px;
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 40px;
+      .rule-line {
+        margin-top: 44px;
         padding-top: 24px;
         border-top: 1px solid var(--line);
-      }
-      .oop b {
-        display: block;
-        font: 700 25px/1.2 "Inter", sans-serif;
-      }
-      .oop span {
-        display: block;
-        margin-top: 8px;
-        font: 400 24px/1.45 "Inter", sans-serif;
-        color: var(--body);
+        font: 400 38px/1.3 "EB Garamond", serif;
       }
 
-      /* ---------- telas de módulo (06–08) ---------- */
-      .split {
+      /* ---------- telas de código: trecho à esquerda, decisões à direita ---------- */
+      .cs {
         display: grid;
-        grid-template-columns: 1fr 860px;
+        grid-template-columns: 1fr 640px;
+        gap: 56px;
+        align-items: start;
+      }
+      .cs .code pre {
+        font-size: 21px;
+        line-height: 1.5;
+      }
+      .cs .code.tight pre {
+        font-size: 20px;
+        line-height: 1.45;
+      }
+      .code .cm {
+        color: rgba(250, 249, 245, 0.42);
+        font-style: italic;
+      }
+      .code .pseudo {
+        color: rgba(250, 249, 245, 0.78);
+      }
+      .why {
+        list-style: none;
+      }
+      .why li {
+        padding: 15px 0 15px;
+        border-top: 1px solid var(--line);
+      }
+      .why li:last-child {
+        border-bottom: 1px solid var(--line);
+      }
+      .why b {
+        display: block;
+        font: 700 23px/1.3 "Inter", sans-serif;
+      }
+      .why span {
+        display: block;
+        margin-top: 5px;
+        font: 400 21px/1.42 "Inter", sans-serif;
+        color: var(--body);
+      }
+      .why code {
+        font-size: 0.9em;
+        color: var(--coral-ink);
+      }
+      .why li.warn b {
+        color: var(--coral-ink);
+      }
+
+      /* ---------- complexidade ---------- */
+      .cx {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      .cx th {
+        padding: 0 0 10px;
+        text-align: left;
+        font: 400 16px/1 "JetBrains Mono", monospace;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .cx td {
+        padding: 11px 0;
+        border-top: 1px solid var(--line);
+        font: 400 21px/1.3 "JetBrains Mono", monospace;
+        color: var(--body);
+      }
+      .cx td:last-child {
+        text-align: right;
+        color: var(--ink);
+      }
+      .cx td.hi {
+        color: var(--coral-ink);
+      }
+      .cx-note {
+        margin-top: 18px;
+        font: 400 30px/1.3 "EB Garamond", serif;
+      }
+
+      /* ---------- testes ---------- */
+      .tests {
+        display: grid;
+        grid-template-columns: 1fr 620px;
         gap: 64px;
         align-items: start;
       }
-      #consultas .split {
-        grid-template-columns: 1fr 720px;
-      }
-      #consultas .code pre {
-        font-size: 21px;
-      }
-      .chain {
-        margin-top: 16px;
-        display: flex;
-        flex-wrap: wrap;
-        gap: 10px 8px;
-        align-items: center;
-      }
-      .chain .s {
-        padding: 9px 16px;
-        border: 1px solid var(--line);
-        border-radius: 999px;
-        background: #fff;
-        font: 400 22px/1 "JetBrains Mono", monospace;
-      }
-      .chain .s.go {
-        background: var(--ink);
-        border-color: var(--ink);
-        color: var(--cream);
-      }
-      .chain .a {
-        color: var(--muted);
-        font-size: 22px;
-      }
-      .facts {
-        list-style: none;
-        margin-top: 38px;
-      }
-      .facts li {
-        display: grid;
-        grid-template-columns: 210px 1fr;
-        gap: 22px;
-        padding: 17px 0;
-        border-top: 1px solid var(--line);
-      }
-      .facts b {
-        font: 700 23px/1.4 "Inter", sans-serif;
-      }
-      .facts span {
-        font: 400 24px/1.42 "Inter", sans-serif;
-        color: var(--body);
-      }
-      .formula {
-        margin-top: 14px;
-        padding: 18px 22px;
-        border-left: 3px solid var(--coral);
-        background: var(--tile);
-        font: 400 25px/1.5 "JetBrains Mono", monospace;
-      }
-      .formula + .formula {
-        margin-top: 12px;
-      }
-      .formula small {
-        display: block;
-        font: 400 21px/1.4 "Inter", sans-serif;
-        color: var(--muted);
-      }
-
-      /* ---------- 09 garantia ---------- */
-      .guards {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        column-gap: 64px;
-      }
-      .guard {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 20px;
-        padding: 16px 0;
-        border-top: 1px solid var(--line);
-        align-items: baseline;
-      }
-      .guard span {
-        font: 400 24px/1.35 "Inter", sans-serif;
-        color: var(--body);
-      }
-      .guard code {
-        font: 400 21px/1.35 "JetBrains Mono", monospace;
-        color: var(--coral-ink);
-      }
-      .thesis {
-        margin-top: 34px;
-        padding-top: 22px;
-        border-top: 1px solid var(--line);
-        font: 400 42px/1.3 "EB Garamond", serif;
-      }
-
-      /* ---------- 10 testes ---------- */
       .stats {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         border-top: 1px solid var(--line);
       }
       .stat {
-        padding: 22px 26px 22px 0;
+        padding: 20px 20px 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .stat:nth-child(odd) {
         border-right: 1px solid var(--line);
       }
-      .stat + .stat {
+      .stat:nth-child(even) {
         padding-left: 28px;
       }
-      .stat:last-child {
-        border-right: 0;
-      }
       .stat .fig {
-        font: 400 110px/1 "EB Garamond", serif;
+        font: 400 84px/1 "EB Garamond", serif;
         letter-spacing: -0.03em;
       }
       .stat .unit {
         display: block;
-        margin-top: 10px;
-        font: 400 18px/1 "JetBrains Mono", monospace;
+        margin-top: 8px;
+        font: 400 17px/1 "JetBrains Mono", monospace;
         letter-spacing: 0.13em;
         text-transform: uppercase;
         color: var(--muted);
       }
       .stat .cap {
-        margin-top: 10px;
-        font: 400 22px/1.4 "Inter", sans-serif;
+        margin-top: 8px;
+        font: 400 21px/1.4 "Inter", sans-serif;
         color: var(--body);
       }
-      .cases {
-        width: 100%;
-        margin-top: 40px;
-        border-collapse: collapse;
-      }
-      .cases th {
-        padding: 0 0 10px;
-        text-align: left;
-        font: 400 17px/1 "JetBrains Mono", monospace;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-      .cases td {
-        padding: 15px 24px 15px 0;
-        border-top: 1px solid var(--line);
-        font: 400 24px/1.35 "Inter", sans-serif;
+      .tests .note {
+        margin-top: 22px;
+        font: 400 22px/1.45 "Inter", sans-serif;
         color: var(--body);
-      }
-      .cases td:first-child {
-        width: 70px;
-        font: 400 20px/1.6 "JetBrains Mono", monospace;
-        color: var(--muted);
-      }
-      .cases td.r {
-        color: var(--ink);
-      }
-      .cases td.ok {
-        width: 150px;
-        padding-right: 0;
-        text-align: right;
-        font: 400 20px/1.6 "JetBrains Mono", monospace;
-        letter-spacing: 0.08em;
-        color: #4f7a3a;
       }
 
-      /* ---------- 11 próximos passos ---------- */
-      .two {
-        display: grid;
-        grid-template-columns: 0.85fr 1.15fr;
-        gap: 80px;
-      }
-      .two .dash {
-        margin-top: 22px;
-      }
-      .two .dash li {
-        font-size: 26px;
-        margin-bottom: 14px;
-      }
+      /* ---------- próximos passos ---------- */
       .steps {
         list-style: none;
-        margin-top: 22px;
         counter-reset: step;
       }
       .steps li {
         display: grid;
-        grid-template-columns: 56px 1fr;
-        gap: 14px;
-        padding: 14px 0;
+        grid-template-columns: 50px 1fr;
+        gap: 10px;
+        padding: 13px 0;
         border-top: 1px solid var(--line);
         counter-increment: step;
       }
+      .steps li:last-child {
+        border-bottom: 1px solid var(--line);
+      }
       .steps li::before {
         content: counter(step, decimal-leading-zero);
-        font: 400 19px/1.7 "JetBrains Mono", monospace;
+        font: 400 18px/1.7 "JetBrains Mono", monospace;
         color: var(--coral);
       }
       .steps b {
         display: block;
-        font: 700 25px/1.35 "Inter", sans-serif;
+        font: 700 23px/1.35 "Inter", sans-serif;
       }
       .steps span {
         display: block;
         margin-top: 2px;
-        font: 400 22px/1.4 "Inter", sans-serif;
+        font: 400 20px/1.4 "Inter", sans-serif;
         color: var(--muted);
+      }
+      .steps code {
+        color: var(--coral-ink);
+      }
+      .proposal {
+        margin-bottom: 12px;
+      }
+
+      /* ---------- conceitos → onde ---------- */
+      .map {
+        margin-top: 40px;
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 48px;
+      }
+      .map div {
+        display: flex;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 13px 0;
+        border-top: 1px solid var(--line);
+        font: 400 23px/1.3 "Inter", sans-serif;
+      }
+      .map code {
+        font: 400 19px/1.6 "JetBrains Mono", monospace;
+        color: var(--coral-ink);
+        white-space: nowrap;
       }
 
       /* ---------- 12 encerramento ---------- */
@@ -722,6 +588,14 @@
         margin-top: 56px;
         font: 400 48px/1.2 "EB Garamond", serif;
         font-style: italic;
+      }
+
+      /* código aparece como se digita: `>=` e `==` sem virar ≥ e ═.
+         Fica no fim porque o atalho `font:` das regras acima reinicia as ligaturas. */
+      #root pre,
+      #root code {
+        font-variant-ligatures: none;
+        font-feature-settings: "liga" 0, "calt" 0;
       }
 
       /* ---------- modo direto: uma tela por vez, controlada por quem apresenta ---------- */
@@ -800,51 +674,59 @@
         "slides": [
           {
             "sceneId": "abertura",
-            "notes": "EDUARDO (~45s). Apresentar o trabalho e a equipe. Uma frase: é um programa em Python, no terminal, que controla o estoque de uma loja pequena e guarda tudo num CSV. Avisar a ordem: Eduardo abre e mostra a base, Agnaldo as movimentações, Patrick as consultas, os testes e os próximos passos."
+            "notes": "PATRICK (~30s). Apresentar o trabalho e a equipe. Avisar o formato: uma tela de contexto e depois o código, módulo por módulo, com o porquê de cada escolha. Ordem: Patrick abre, Eduardo mostra a base (menu, dados, cadastro), Agnaldo as movimentações, Patrick as consultas, e fechamos com testes e próximos passos."
           },
           {
             "sceneId": "problema",
-            "notes": "EDUARDO (~1min). O problema: controle manual em caderno ou planilha solta. Quatro dores. Quem usa: o responsável pelo estoque. O que ele precisa está embaixo. Não ler a tela toda: escolher um exemplo concreto, como vender um item que já tinha acabado."
+            "notes": "PATRICK (~1min). Contexto rápido: controle manual gera divergência e falta. O que o sistema precisa garantir está à esquerda; à direita, o menu real do main.py. Não se demorar: o foco da apresentação é o código."
           },
           {
-            "sceneId": "solucao",
-            "notes": "EDUARDO (~1min). Este é o menu real do programa (src/main.py): sete opções e sair. Dizer os quatro ganhos da direita. Destacar: sem banco de dados e sem biblioteca externa, só Python 3.10+, porque o menu usa match."
+            "sceneId": "estrutura",
+            "notes": "PATRICK (~1min). Cinco arquivos, cada um com um dono. Seguir as setas: main monta o Estoque, que usa o ArmazenamentoCSV, que lê e grava o arquivo. As consultas só recebem a lista. Frase-chave: cada camada só conhece a de baixo. Passar para o Eduardo."
           },
           {
-            "sceneId": "modulos",
-            "notes": "EDUARDO (~1min). A divisão em módulos veio da Entrega 2 e foi distribuída na Entrega 3. Cada linha é uma parte do problema, o arquivo onde ela vive e quem cuidou. As próximas telas seguem essa ordem."
+            "sceneId": "programa",
+            "notes": "EDUARDO (~1min). Ponto de entrada. Destacar: match/case em vez de if/elif; a opção é comparada como texto, então 'abc' não derruba o programa; Path(__file__) deixa o caminho independente da pasta atual; o armazenamento é criado fora e passado para o Estoque (injeção de dependência). Pergunta provável: por que não um dicionário de funções? Resposta: daria, mas o match é mais legível e igual ao ESCOLHA do pseudocódigo."
           },
           {
-            "sceneId": "arquitetura",
-            "notes": "EDUARDO (~1min). Seguir a seta: o menu chama o Estoque, que usa o ArmazenamentoCSV, que lê e grava o arquivo. As consultas recebem só a lista de produtos. Os três conceitos de POO estão embaixo. Pergunta provável: herança? Resposta: não usamos, o domínio não tem hierarquia de tipos."
+            "sceneId": "memoria",
+            "notes": "EDUARDO (~1min15). Produto é um registro (@dataclass), não cinco vetores paralelos. A coleção é um dicionário código → Produto: busca O(1) e código único de graça. __produtos é privado. A property devolve uma lista nova com os MESMOS objetos: é uma cópia rasa. Isso é importante para o Agnaldo: alterar a quantidade de um produto da lista altera o estoque."
           },
           {
-            "sceneId": "persistencia",
-            "notes": "EDUARDO (~1min30). Cadastro: as checagens seguem uma ordem e só gravam no fim. Persistência: lê o CSV uma vez ao abrir e regrava depois de cada alteração bem-sucedida. Dicionário por código: busca direta e código sempre único. Pergunta provável: por que não SQLite? Resposta: 100 produtos e nenhuma dependência para instalar. Passar a palavra para o Agnaldo."
+            "sceneId": "disco",
+            "notes": "EDUARDO (~1min15). carregar: DictReader lê pela coluna; arquivo ausente vira estoque vazio; código duplicado levanta ValueError (parar é melhor que escolher um em silêncio). salvar: reescreve tudo, O(n). Ser honesto: não é atômico. Pergunta provável: por que não SQLite? Resposta: até 100 produtos, arquivo legível e nenhuma dependência."
           },
           {
-            "sceneId": "movimentacoes",
-            "notes": "AGNALDO (~1min30). As duas regras de negócio. A busca é sequencial e devolve -1 quando não acha, como no pseudocódigo. A saída é o ponto crítico: se pedir mais do que existe, bloqueia e o saldo não muda. Por isso o estoque nunca fica negativo."
+            "sceneId": "cadastro",
+            "notes": "EDUARDO (~1min15). Cláusulas de guarda: cada erro sai cedo com return False, sem if aninhado. A ordem importa: limite antes de perguntar qualquer coisa, repetição logo depois do código. O estoque só é tocado nas últimas linhas, então qualquer falha deixa tudo como estava. Passar para o Agnaldo."
           },
           {
-            "sceneId": "garantia",
-            "notes": "AGNALDO (~1min). Cada situação errada tem uma mensagem e nenhuma delas altera o estoque nem regrava o arquivo. Exemplo: digitar 'abc' na quantidade. CSV com código repetido: o programa para com ValueError em vez de escolher um dos dois em silêncio. Passar para o Patrick."
+            "sceneId": "busca",
+            "notes": "AGNALDO (~1min15). Comparar o pseudocódigo da Entrega 3 com o Python: tradução direta. Custo O(n), no máximo 100 comparações. Ponto de discussão: em Python, produtos[-1] é o último item, então esquecer o == -1 alteraria o produto errado sem erro nenhum. Existe busca O(1) no dicionário; mantivemos a sequencial porque era o contrato entre nós três."
+          },
+          {
+            "sceneId": "movimentacao",
+            "notes": "AGNALDO (~1min15). A invariante é quantidade_atual >= 0. A saída só subtrai depois de conferir o saldo. Como a lista tem os mesmos objetos do dicionário, o -= altera o estoque e o salvar() grava. Autocrítica: entrada e saída repetem a leitura e a validação; isso vira refatoração nos próximos passos. Passar para o Patrick."
           },
           {
             "sceneId": "consultas",
-            "notes": "PATRICK (~1min30). Listar, consultar por código ou nome e o relatório. Todos usam exibir_produto, que decide o status: abaixo do mínimo vira 'Estoque Baixo / Necessidade de Reposição'. À direita, a saída real do relatório: só o 102 e o 104."
+            "notes": "PATRICK (~1min15). Destaque técnico: o import dentro da função. estoque.py importa exibir_produto de consultas.py; se consultas.py importasse buscar_produto no topo, os dois módulos dependeriam um do outro na carga (import circular). O import local só roda quando a função é chamada. Busca por nome percorre tudo, porque nome não é chave e pode repetir; a comparação é exata."
+          },
+          {
+            "sceneId": "relatorio",
+            "notes": "PATRICK (~1min15). Relatório: um laço, uma condição, um contador; uma passada só. exibir_produto concentra a regra do status, reaproveitada em todo lugar. Tabela de custos: com n ≤ 100, o gargalo real é o disco (salvar reescreve tudo), não a busca. Passar para o Agnaldo."
           },
           {
             "sceneId": "testes",
-            "notes": "PATRICK (~1min30). Testes manuais no programa real, com uma cópia do CSV. 12 cenários: 3 normais, 3 alternativos e 6 excepcionais. Todos aprovados. Destacar o teste 7: saída de 50 com saldo 3 é bloqueada. Ser honesto: não são testes automatizados (isso aparece nos próximos passos)."
+            "notes": "AGNALDO (~1min). Os testes rodaram o programa de verdade, com as entradas passadas pela entrada padrão. À esquerda, a execução real do teste 7: saída de 50 com saldo 3 é bloqueada e o CSV não muda. 12 cenários, todos aprovados. Ser honesto: são manuais; automatizar é o próximo passo."
           },
           {
             "sceneId": "proximos",
-            "notes": "PATRICK (~1min30). À esquerda o que o sistema não faz hoje; à direita o caminho natural. Começar pelo histórico de movimentações e pelo SQLite, que resolvem várias limitações juntos. Testes automatizados também tornam as mudanças seguras."
+            "notes": "EDUARDO (~1min15). Próximos passos pensados no código: tirar a duplicação com um ler_inteiro; escrita atômica com arquivo temporário e replace; histórico com uma classe Movimentacao; trocar CSV por SQLite sem mexer no Estoque, porque ele só conhece a interface; testes com pytest e monkeypatch no input. Os dois trechos à direita são propostas, não estão no código."
           },
           {
             "sceneId": "encerramento",
-            "notes": "TODOS (~1min). Os objetivos foram cumpridos no escopo da disciplina. Ler os conceitos aplicados rapidamente. Abrir para perguntas. Se sobrar tempo, rodar o programa ao vivo: python3 src/main.py, opção 7."
+            "notes": "TODOS (~45s). Cada conceito da disciplina aparece num lugar concreto do código. Abrir para perguntas. Se sobrar tempo, rodar ao vivo: python src/main.py, opção 7."
           }
         ]
       }
@@ -852,10 +734,10 @@
 
     <div
       id="root"
-      data-composition-id="main"
+      data-composition-id="programa"
       data-root="true"
       data-start="0"
-      data-duration="360"
+      data-duration="420"
       data-width="1920"
       data-height="1080"
     >
@@ -876,8 +758,8 @@
         <div class="opening-rule anim"></div>
         <div class="opening-grid anim">
           <p class="opening-lead">
-            Um programa em Python, no terminal, para cadastrar produtos, registrar entradas e
-            saídas e avisar quando é hora de repor. Os dados ficam num arquivo CSV.
+            Python no terminal, orientação a objetos e persistência em CSV. Nesta apresentação:
+            o código de cada módulo e o porquê de cada escolha.
           </p>
           <ul class="authors">
             <li>Eduardo Santos do Nascimento <span>RA 12724145221</span></li>
@@ -889,80 +771,45 @@
 
       <footer class="footer">
         <span>Salvador · 2026</span>
-        <span class="page">01 — 12</span>
+        <span class="page">01 — 14</span>
       </footer>
     </section>
 
-    <!-- 02 · problema -->
+    <!-- 02 · problema e solução -->
     <section
       class="clip slide"
       id="problema"
       data-composition-id="problema"
-      data-label="O problema"
+      data-label="Problema e solução"
       data-start="30"
       data-duration="30"
       data-width="1920"
       data-height="1080"
     >
       <header>
-        <p class="kicker anim"><span class="spike">✱</span> O problema</p>
-        <h2 class="title anim">Estoque controlado à mão sai do controle</h2>
-        <p class="lead anim">
-          Em pequenos negócios o estoque ainda vive em anotações ou planilhas soltas. O número
-          anotado e o que existe na prateleira deixam de bater.
-        </p>
+        <p class="kicker anim"><span class="spike">✱</span> Problema e solução <span class="who">Patrick</span></p>
+        <h2 class="title anim">Controle manual erra; o programa não deixa</h2>
       </header>
 
-      <div class="body">
-        <ol class="pains anim">
-          <li><span class="n">01</span><b>Divergência</b><small>A quantidade registrada não é a real.</small></li>
-          <li><span class="n">02</span><b>Perda</b><small>Produtos somem sem registro de saída.</small></li>
-          <li><span class="n">03</span><b>Falta</b><small>Só se descobre que acabou na hora de vender.</small></li>
-          <li><span class="n">04</span><b>Demora</b><small>Atualizar tudo à mão leva tempo.</small></li>
-        </ol>
-
-        <div class="needs anim">
-          <div class="who-box">
-            <p class="label">Quem usa</p>
-            <p>O responsável pelo estoque, que cadastra e lança as movimentações.</p>
-          </div>
-          <div>
-            <p class="label">O que ele precisa</p>
-            <ul class="dash" style="margin-top: 18px">
-              <li>Cadastrar e localizar produtos</li>
-              <li>Atualizar a quantidade a cada movimentação</li>
-              <li>Impedir saída maior que o saldo</li>
-              <li>Saber o que precisa de reposição</li>
-            </ul>
-          </div>
+      <div class="body ps">
+        <div class="anim">
+          <p class="label">O problema</p>
+          <ul class="dash">
+            <li>Quantidade anotada diferente da real</li>
+            <li>Produto em falta descoberto na hora da venda</li>
+            <li>Atualização manual, lenta e sem conferência</li>
+          </ul>
+          <p class="label">O que o programa garante</p>
+          <ul class="dash">
+            <li>Código de produto único</li>
+            <li>Estoque nunca negativo</li>
+            <li>Aviso quando fica abaixo do mínimo</li>
+            <li>Dados mantidos entre execuções, num CSV</li>
+          </ul>
         </div>
-      </div>
 
-      <footer class="footer">
-        <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">02 — 12</span>
-      </footer>
-    </section>
-
-    <!-- 03 · solução -->
-    <section
-      class="clip slide"
-      id="solucao"
-      data-composition-id="solucao"
-      data-label="A solução"
-      data-start="60"
-      data-duration="30"
-      data-width="1920"
-      data-height="1080"
-    >
-      <header>
-        <p class="kicker anim"><span class="spike">✱</span> A solução</p>
-        <h2 class="title anim">Um menu, sete operações</h2>
-      </header>
-
-      <div class="body solution">
         <div class="code anim" aria-label="Menu do programa no terminal">
-          <div class="code-bar"><span>$ python3 src/main.py</span><span>terminal</span></div>
+          <div class="code-bar"><span>$ python src/main.py</span><span>saída real</span></div>
           <pre><span class="kw">===== CONTROLE DE ESTOQUE =====</span>
 1 - Cadastrar produto
 2 - Remover produto
@@ -974,133 +821,46 @@
 0 - Sair
 <span class="dim">Escolha uma opção:</span> _</pre>
         </div>
-
-        <ul class="wins anim">
-          <li>
-            <b>Os dados ficam guardados</b>
-            <span>Carregados do CSV ao abrir e gravados após cada alteração.</span>
-          </li>
-          <li>
-            <b>O estoque nunca fica negativo</b>
-            <span>Uma saída maior que o saldo é bloqueada.</span>
-          </li>
-          <li>
-            <b>Aviso de reposição</b>
-            <span>Produto abaixo do mínimo aparece como estoque baixo.</span>
-          </li>
-          <li>
-            <b>Nada para instalar</b>
-            <span>Só Python 3.10+ e a biblioteca padrão: <code>csv</code>, <code>pathlib</code>, <code>dataclasses</code>.</span>
-          </li>
-        </ul>
       </div>
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">03 — 12</span>
+        <span class="page">02 — 14</span>
       </footer>
     </section>
 
-    <!-- 04 · módulos -->
+    <!-- 03 · estrutura -->
     <section
       class="clip slide"
-      id="modulos"
-      data-composition-id="modulos"
-      data-label="Os módulos"
-      data-start="90"
+      id="estrutura"
+      data-composition-id="estrutura"
+      data-label="Estrutura do código"
+      data-start="60"
       data-duration="30"
       data-width="1920"
       data-height="1080"
     >
       <header>
-        <p class="kicker anim"><span class="spike">✱</span> Decomposição</p>
-        <h2 class="title anim">O problema dividido em módulos</h2>
-      </header>
-
-      <div class="body">
-        <table class="mods anim">
-          <thead>
-            <tr><th>Módulo</th><th>O que faz</th><th>Onde está</th><th style="text-align: right">Quem</th></tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td class="m"><small>Programa principal</small>Menu</td>
-              <td>Laço do menu e chamada de cada operação</td>
-              <td class="f">main.py</td>
-              <td class="p">Eduardo</td>
-            </tr>
-            <tr>
-              <td class="m"><small>Módulo 1</small>Cadastro</td>
-              <td>Valida, insere e remove produtos</td>
-              <td class="f">estoque.py</td>
-              <td class="p">Eduardo</td>
-            </tr>
-            <tr>
-              <td class="m"><small>Módulo 2</small>Movimentações</td>
-              <td>Busca o produto e aplica entrada ou saída</td>
-              <td class="f">estoque.py</td>
-              <td class="p">Agnaldo</td>
-            </tr>
-            <tr>
-              <td class="m"><small>Módulo 3</small>Consultas</td>
-              <td>Lista, consulta e exibe produtos</td>
-              <td class="f">consultas.py</td>
-              <td class="p">Patrick</td>
-            </tr>
-            <tr>
-              <td class="m"><small>Módulo 4</small>Relatórios</td>
-              <td>Filtra os produtos com estoque baixo</td>
-              <td class="f">consultas.py</td>
-              <td class="p">Patrick</td>
-            </tr>
-            <tr>
-              <td class="m"><small>Módulo 5</small>Persistência</td>
-              <td>Lê e grava o arquivo CSV</td>
-              <td class="f">armazenamento.py</td>
-              <td class="p">Eduardo</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-
-      <footer class="footer">
-        <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">04 — 12</span>
-      </footer>
-    </section>
-
-    <!-- 05 · arquitetura -->
-    <section
-      class="clip slide"
-      id="arquitetura"
-      data-composition-id="arquitetura"
-      data-label="Como as peças se encaixam"
-      data-start="120"
-      data-duration="30"
-      data-width="1920"
-      data-height="1080"
-    >
-      <header>
-        <p class="kicker anim"><span class="spike">✱</span> Organização e POO</p>
-        <h2 class="title anim">Como as peças se encaixam</h2>
+        <p class="kicker anim"><span class="spike">✱</span> Estrutura do código <span class="who">Patrick</span></p>
+        <h2 class="title anim">Cinco arquivos, uma direção</h2>
       </header>
 
       <div class="body">
         <div class="arch anim">
           <div class="box">
-            <span class="file">main.py</span>
+            <span class="file">main.py <em>Eduardo</em></span>
             <h3>Menu</h3>
             <p>while True + match</p>
           </div>
           <div class="arr">→</div>
           <div class="box">
-            <span class="file">estoque.py</span>
+            <span class="file">estoque.py <em>Eduardo · Agnaldo</em></span>
             <h3>Estoque</h3>
             <p>cadastrar · remover<br />entrada · saída</p>
           </div>
           <div class="arr">→</div>
           <div class="box">
-            <span class="file">armazenamento.py</span>
+            <span class="file">armazenamento.py <em>Eduardo</em></span>
             <h3>ArmazenamentoCSV</h3>
             <p>carregar · salvar<br />buscar · adicionar</p>
           </div>
@@ -1113,7 +873,7 @@
 
           <div></div>
           <div></div>
-          <div class="varr"><span>↓</span><small>lista de produtos</small></div>
+          <div class="varr"><span>↓</span><small>estoque.produtos (lista)</small></div>
           <div></div>
           <div class="varr"><span>↓</span><small>guarda vários</small></div>
           <div></div>
@@ -1122,9 +882,9 @@
           <div></div>
           <div></div>
           <div class="box">
-            <span class="file">consultas.py</span>
+            <span class="file">consultas.py <em>Patrick</em></span>
             <h3>Consultas</h3>
-            <p>listar · consultar<br />relatório</p>
+            <p>listar · consultar<br />relatório · exibir</p>
           </div>
           <div></div>
           <div class="box">
@@ -1136,220 +896,435 @@
           <div></div>
         </div>
 
-        <div class="oop anim">
-          <div>
-            <b>Encapsulamento</b>
-            <span><code>__produtos</code> e <code>__armazenamento</code> são privados; o acesso é por métodos.</span>
-          </div>
-          <div>
-            <b>Abstração</b>
-            <span>O menu não sabe que existe um CSV: isso fica escondido no armazenamento.</span>
-          </div>
-          <div>
-            <b>Composição</b>
-            <span>O <code>Estoque</code> usa um <code>ArmazenamentoCSV</code>, que contém vários <code>Produto</code>.</span>
-          </div>
-        </div>
+        <p class="rule-line anim">
+          Cada camada só conhece a de baixo: <span class="coral">o menu não sabe que existe um CSV.</span>
+        </p>
       </div>
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">05 — 12</span>
+        <span class="page">03 — 14</span>
       </footer>
     </section>
 
-    <!-- 06 · cadastro e persistência -->
+    <!-- 04 · main.py -->
     <section
       class="clip slide"
-      id="persistencia"
-      data-composition-id="persistencia"
-      data-label="Cadastro e persistência"
+      id="programa"
+      data-composition-id="programa"
+      data-label="main.py"
+      data-start="90"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <header>
+        <p class="kicker anim"><span class="spike">✱</span> Programa principal · src/main.py <span class="who">Eduardo</span></p>
+        <h2 class="title anim">Montar uma vez, repetir o menu</h2>
+      </header>
+
+      <div class="body cs">
+        <div class="code tight anim">
+          <div class="code-bar"><span>src/main.py</span><span>main()</span></div>
+          <pre>ARQUIVO_CSV = Path(__file__).resolve().parent.parent / <span class="ok">"dados"</span> / <span class="ok">"produtos.csv"</span>
+
+<span class="kw">def</span> main():
+    estoque = Estoque(ArmazenamentoCSV(ARQUIVO_CSV))
+    estoque.carregar_produtos()
+
+    <span class="kw">while</span> <span class="dim">True</span>:
+        <span class="cm"># … imprime o menu</span>
+        opcao = input(<span class="ok">"Escolha uma opção: "</span>).strip()
+        <span class="kw">match</span> opcao:
+            <span class="kw">case</span> <span class="ok">"0"</span>:
+                print(<span class="ok">"Encerrando o sistema..."</span>)
+                <span class="kw">break</span>
+            <span class="kw">case</span> <span class="ok">"1"</span>:
+                estoque.cadastrar_produto()
+            <span class="cm"># … casos 2 a 4: remover, entrada, saída</span>
+            <span class="kw">case</span> <span class="ok">"5"</span>:
+                listar_produtos(estoque.produtos)
+            <span class="cm"># … casos 6 e 7: consultar, relatório</span>
+            <span class="kw">case</span> _:
+                print(<span class="ok">"Opção inválida. Tente novamente."</span>)</pre>
+        </div>
+
+        <ul class="why anim">
+          <li><b><code>match</code> em vez de <code>if/elif</code></b><span>Cada opção é um caso, como o <code>ESCOLHA</code> do pseudocódigo. <code>case _</code> pega o resto. Exige Python 3.10+.</span></li>
+          <li><b>A opção é texto, não número</b><span>Sem <code>int()</code> aqui: digitar “abc” cai em <code>case _</code> em vez de derrubar o programa.</span></li>
+          <li><b><code>Path(__file__)</code></b><span>O CSV é achado a partir do próprio arquivo, não da pasta onde o comando foi rodado.</span></li>
+          <li><b>Dependência passada de fora</b><span>O <code>Estoque</code> recebe o armazenamento pronto. Trocar o CSV por outro meio muda só esta linha.</span></li>
+        </ul>
+      </div>
+
+      <footer class="footer">
+        <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
+        <span class="page">04 — 14</span>
+      </footer>
+    </section>
+
+    <!-- 05 · dados na memória -->
+    <section
+      class="clip slide"
+      id="memoria"
+      data-composition-id="memoria"
+      data-label="Dados na memória"
+      data-start="120"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <header>
+        <p class="kicker anim"><span class="spike">✱</span> Módulo 5 · Estruturas de dados <span class="who">Eduardo</span></p>
+        <h2 class="title anim">Um registro e um dicionário</h2>
+      </header>
+
+      <div class="body cs">
+        <div class="anim">
+          <div class="code">
+            <div class="code-bar"><span>src/produto.py</span><span>registro</span></div>
+            <pre><span class="kw">@dataclass</span>
+<span class="kw">class</span> Produto:
+    codigo_produto: int
+    nome_produto: str
+    categoria_produto: str
+    quantidade_atual: int
+    quantidade_minima: int</pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>src/armazenamento.py</span><span>ArmazenamentoCSV</span></div>
+            <pre><span class="kw">def</span> __init__(self, caminho):
+    self.caminho = Path(caminho)
+    self.__produtos = {}          <span class="cm"># código → Produto</span>
+
+<span class="kw">@property</span>
+<span class="kw">def</span> produtos(self):
+    <span class="kw">return</span> list(self.__produtos.values())
+
+<span class="kw">def</span> buscar(self, codigo):
+    <span class="kw">return</span> self.__produtos.get(codigo)</pre>
+          </div>
+        </div>
+
+        <ul class="why anim">
+          <li><b>Registro, não vetores paralelos</b><span>Os cinco campos andam juntos. <code>@dataclass</code> gera o construtor e a comparação.</span></li>
+          <li><b>Dicionário indexado pelo código</b><span><code>buscar</code> é O(1) em média, e a própria chave impede código repetido.</span></li>
+          <li><b>Coleção privada</b><span><code>__produtos</code> só muda pelos métodos <code>adicionar</code> e <code>remover</code>.</span></li>
+          <li class="warn"><b>A lista é uma cópia rasa</b><span>A lista é nova, mas os objetos são os mesmos: dá para mudar a quantidade de um produto, não para inserir ou tirar produtos.</span></li>
+        </ul>
+      </div>
+
+      <footer class="footer">
+        <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
+        <span class="page">05 — 14</span>
+      </footer>
+    </section>
+
+    <!-- 06 · disco -->
+    <section
+      class="clip slide"
+      id="disco"
+      data-composition-id="disco"
+      data-label="Persistência"
       data-start="150"
       data-duration="30"
       data-width="1920"
       data-height="1080"
     >
       <header>
-        <p class="kicker anim"><span class="spike">✱</span> Módulos 1 e 5 · Cadastro e persistência <span class="who">Eduardo</span></p>
-        <h2 class="title anim">Validar tudo, depois gravar</h2>
+        <p class="kicker anim"><span class="spike">✱</span> Módulo 5 · Persistência <span class="who">Eduardo</span></p>
+        <h2 class="title anim">Lê uma vez, regrava a cada mudança</h2>
       </header>
 
-      <div class="body split">
-        <div class="anim">
-          <p class="label">Ordem das checagens no cadastro</p>
-          <div class="chain">
-            <span class="s">limite de 100</span><span class="a">→</span>
-            <span class="s">código &gt; 0</span><span class="a">→</span>
-            <span class="s">não repetido</span><span class="a">→</span>
-            <span class="s">nome</span><span class="a">→</span>
-            <span class="s">categoria</span><span class="a">→</span>
-            <span class="s">quantidades ≥ 0</span><span class="a">→</span>
-            <span class="s go">grava</span>
-          </div>
+      <div class="body cs">
+        <div class="code tight anim">
+          <div class="code-bar"><span>src/armazenamento.py</span><span>carregar · salvar</span></div>
+          <pre><span class="kw">def</span> carregar(self):
+    self.__produtos = {}
+    <span class="kw">if not</span> self.caminho.exists():
+        <span class="kw">return</span>
+    <span class="kw">with</span> self.caminho.open(encoding=<span class="ok">"utf-8"</span>, newline=<span class="ok">""</span>) <span class="kw">as</span> arquivo:
+        leitor = csv.DictReader(arquivo, delimiter=<span class="ok">";"</span>)
+        <span class="kw">for</span> linha <span class="kw">in</span> leitor:
+            produto = Produto(codigo_produto=int(linha[<span class="ok">"codigo_produto"</span>]), …)
+            <span class="kw">if</span> produto.codigo_produto <span class="kw">in</span> self.__produtos:
+                <span class="kw">raise</span> ValueError(<span class="ok">f"Código duplicado no CSV: …"</span>)
+            self.__produtos[produto.codigo_produto] = produto
 
-          <ul class="facts">
-            <li><b>Na memória</b><span>Um dicionário código → Produto: acha pelo código direto, sem repetir.</span></li>
-            <li><b>Ao abrir</b><span>Lê o CSV uma vez. Se o arquivo não existe, começa vazio.</span></li>
-            <li><b>A cada alteração</b><span>Regrava o arquivo inteiro, só quando a operação deu certo.</span></li>
-            <li><b>Remoção</b><span>Pede confirmação s/n. Se cancelar, nada muda.</span></li>
-          </ul>
+<span class="kw">def</span> salvar(self):
+    <span class="kw">with</span> self.caminho.open(<span class="ok">"w"</span>, encoding=<span class="ok">"utf-8"</span>, newline=<span class="ok">""</span>) <span class="kw">as</span> arquivo:
+        escritor = csv.writer(arquivo, delimiter=<span class="ok">";"</span>, lineterminator=<span class="ok">"\n"</span>)
+        escritor.writerow(CABECALHO)
+        <span class="kw">for</span> produto <span class="kw">in</span> self.__produtos.values():
+            escritor.writerow([produto.codigo_produto, …])</pre>
         </div>
 
-        <div class="anim">
-          <div class="code">
-            <div class="code-bar"><span>dados/produtos.csv</span><span>; · UTF-8</span></div>
-            <pre><span class="dim">codigo_produto;nome_produto;categoria_produto;…</span>
-101;Teclado Mecânico;Periféricos;12;5
-102;Mouse USB;Periféricos;3;10
-104;Caneta Azul;Material Escolar;0;15</pre>
-          </div>
-          <div class="code">
-            <div class="code-bar"><span>src/armazenamento.py</span><span>carregar()</span></div>
-            <pre><span class="kw">if</span> produto.codigo_produto <span class="kw">in</span> self.__produtos:
-    <span class="kw">raise</span> ValueError(
-        <span class="ok">"Código duplicado no CSV"</span>)
-self.__produtos[produto.codigo_produto] = produto</pre>
-          </div>
-        </div>
+        <ul class="why anim">
+          <li><b><code>DictReader</code></b><span>Lê cada campo pelo nome da coluna, não pela posição.</span></li>
+          <li><b>Separador <code>;</code></b><span>Permite vírgula nos nomes. Por isso nome e categoria recusam <code>;</code>.</span></li>
+          <li><b>Falhar alto</b><span>Sem arquivo, o estoque começa vazio. Código duplicado no CSV gera <code>ValueError</code> em vez de escolher um dos dois em silêncio.</span></li>
+          <li class="warn"><b>Reescrever tudo: O(n)</b><span>É simples e fica sempre igual à memória, mas não é atômico: se cair no meio, o arquivo fica pela metade.</span></li>
+          <li><b>CSV e não SQLite</b><span>No máximo 100 produtos, arquivo legível e nada para instalar.</span></li>
+        </ul>
       </div>
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">06 — 12</span>
+        <span class="page">06 — 14</span>
       </footer>
     </section>
 
-    <!-- 07 · movimentações -->
+    <!-- 07 · cadastro -->
     <section
       class="clip slide"
-      id="movimentacoes"
-      data-composition-id="movimentacoes"
-      data-label="Movimentações"
+      id="cadastro"
+      data-composition-id="cadastro"
+      data-label="Cadastro"
       data-start="180"
       data-duration="30"
       data-width="1920"
       data-height="1080"
     >
       <header>
-        <p class="kicker anim"><span class="spike">✱</span> Módulo 2 · Movimentações <span class="who">Agnaldo</span></p>
-        <h2 class="title anim">Entrada soma, saída confere o saldo</h2>
+        <p class="kicker anim"><span class="spike">✱</span> Módulo 1 · Cadastro <span class="who">Eduardo</span></p>
+        <h2 class="title anim">Cláusulas de guarda: errou, sai</h2>
       </header>
 
-      <div class="body split">
-        <div class="anim">
-          <p class="label">Regras de negócio</p>
-          <div class="formula">
-            atual ← atual + entrada
-            <small>Entrada precisa ser um inteiro maior que zero.</small>
-          </div>
-          <div class="formula">
-            atual ← atual − saída <span class="coral">se saída ≤ atual</span>
-            <small>Senão: “Quantidade insuficiente para esta saída” e o saldo fica igual.</small>
-          </div>
-
-          <ul class="facts">
-            <li><b>Busca</b><span>Sequencial pelo código; devolve a posição ou <code>-1</code>, igual ao pseudocódigo.</span></li>
-            <li><b>Depois</b><span>Grava o CSV e mostra o produto já com o novo saldo e o status.</span></li>
-          </ul>
-        </div>
-
-        <div class="anim">
-          <div class="code">
-            <div class="code-bar"><span>src/estoque.py</span><span>buscar_produto</span></div>
-            <pre><span class="kw">for</span> i <span class="kw">in</span> range(len(produtos)):
-    <span class="kw">if</span> produtos[i].codigo_produto == codigo:
-        <span class="kw">return</span> i
-<span class="kw">return</span> -1</pre>
-          </div>
-          <div class="code">
-            <div class="code-bar"><span>src/estoque.py</span><span>registrar_saida</span></div>
-            <pre><span class="kw">if</span> quantidade_saida &gt; produto.quantidade_atual:
-    print(<span class="ok">"Quantidade insuficiente para esta saída"</span>)
+      <div class="body cs">
+        <div class="code tight anim">
+          <div class="code-bar"><span>src/estoque.py</span><span>Estoque.cadastrar_produto</span></div>
+          <pre><span class="kw">if</span> len(self.__armazenamento.produtos) &gt;= MAX_PRODUTOS:
+    print(<span class="ok">"Limite de produtos atingido"</span>)
     <span class="kw">return</span> <span class="dim">False</span>
-
-produto.quantidade_atual -= quantidade_saida
-self.__armazenamento.salvar()</pre>
-          </div>
+<span class="kw">try</span>:
+    codigo_produto = int(input(<span class="ok">"Código do produto: "</span>))
+<span class="kw">except</span> (ValueError, EOFError):
+    print(<span class="ok">"Código inválido"</span>)
+    <span class="kw">return</span> <span class="dim">False</span>
+<span class="cm"># … código &lt;= 0 também é inválido</span>
+<span class="kw">if</span> self.__armazenamento.buscar(codigo_produto) <span class="kw">is not</span> <span class="dim">None</span>:
+    print(<span class="ok">"Produto já cadastrado"</span>)
+    <span class="kw">return</span> <span class="dim">False</span>
+nome_produto = input(<span class="ok">"Nome do produto: "</span>).strip()
+<span class="kw">if not</span> nome_produto <span class="kw">or</span> <span class="ok">";"</span> <span class="kw">in</span> nome_produto:
+    print(<span class="ok">"Nome do produto inválido"</span>)
+    <span class="kw">return</span> <span class="dim">False</span>
+<span class="cm"># … categoria e quantidades (&gt;= 0), no mesmo padrão</span>
+self.__armazenamento.adicionar(Produto(…))
+self.__armazenamento.salvar()
+print(<span class="ok">"Produto cadastrado com sucesso"</span>)
+<span class="kw">return</span> <span class="dim">True</span></pre>
         </div>
+
+        <ul class="why anim">
+          <li><b>Retorno antecipado</b><span>Cada erro sai na hora com <code>return False</code>. O caminho feliz fica no fim, sem <code>if</code> aninhado.</span></li>
+          <li><b>A ordem foi pensada</b><span>O limite é checado antes de perguntar qualquer coisa, e a repetição logo após o código, antes de pedir o resto.</span></li>
+          <li><b><code>except (ValueError, EOFError)</code></b><span>Texto no lugar de número, ou fim da entrada, vira mensagem e não traceback.</span></li>
+          <li><b>Só grava nas últimas linhas</b><span>Se qualquer checagem falha, o estoque e o arquivo ficam como estavam.</span></li>
+        </ul>
       </div>
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">07 — 12</span>
+        <span class="page">07 — 14</span>
       </footer>
     </section>
 
-    <!-- 08 · garantia -->
+    <!-- 08 · busca sequencial -->
     <section
       class="clip slide"
-      id="garantia"
-      data-composition-id="garantia"
-      data-label="Tratamento de erros"
+      id="busca"
+      data-composition-id="busca"
+      data-label="Busca sequencial"
       data-start="210"
       data-duration="30"
       data-width="1920"
       data-height="1080"
     >
       <header>
-        <p class="kicker anim"><span class="spike">✱</span> Validações e erros <span class="who">Agnaldo</span></p>
-        <h2 class="title anim">Quando algo dá errado</h2>
+        <p class="kicker anim"><span class="spike">✱</span> Módulo 2 · Busca <span class="who">Agnaldo</span></p>
+        <h2 class="title anim">Do pseudocódigo ao Python</h2>
       </header>
 
-      <div class="body">
-        <div class="guards anim">
-          <div>
-            <div class="guard"><span>Digitou letra no código ou na quantidade</span><code>Código/Quantidade inválida</code></div>
-            <div class="guard"><span>Entrada ou saída ≤ 0</span><code>Quantidade inválida</code></div>
-            <div class="guard"><span>Saída maior que o saldo</span><code>Quantidade insuficiente…</code></div>
-            <div class="guard"><span>Produto que não existe</span><code>Produto não encontrado</code></div>
-            <div class="guard"><span>Código já cadastrado</span><code>Produto já cadastrado</code></div>
+      <div class="body cs">
+        <div class="anim">
+          <div class="code">
+            <div class="code-bar"><span>Entrega 3 · pseudocódigo</span><span>contrato</span></div>
+            <pre class="pseudo"><span class="kw">FUNCAO</span> buscar_produto(produtos, codigo): inteiro
+  <span class="kw">PARA</span> i <span class="kw">DE</span> 1 <span class="kw">ATE</span> tamanho(produtos) <span class="kw">FACA</span>
+    <span class="kw">SE</span> produtos[i].codigo_produto = codigo <span class="kw">ENTAO</span>
+      <span class="kw">RETORNE</span> i
+  <span class="kw">FIMPARA</span>
+  <span class="kw">RETORNE</span> -1</pre>
           </div>
-          <div>
-            <div class="guard"><span>Nome ou categoria vazio, ou com <code style="color: inherit">;</code></span><code>Nome do produto inválido</code></div>
-            <div class="guard"><span>Mais de 100 produtos</span><code>Limite de produtos atingido</code></div>
-            <div class="guard"><span>Remoção não confirmada</span><code>Operação cancelada</code></div>
-            <div class="guard"><span>Opção que não está no menu</span><code>Opção inválida…</code></div>
-            <div class="guard"><span>Código repetido dentro do CSV</span><code>ValueError — para</code></div>
+          <div class="code">
+            <div class="code-bar"><span>src/estoque.py</span><span>buscar_produto</span></div>
+            <pre><span class="kw">def</span> buscar_produto(produtos, codigo):
+    <span class="cm"># em Python -1 também é índice válido,</span>
+    <span class="cm"># então quem chama deve testar == -1</span>
+    <span class="kw">for</span> i <span class="kw">in</span> range(len(produtos)):
+        <span class="kw">if</span> produtos[i].codigo_produto == codigo:
+            <span class="kw">return</span> i
+    <span class="kw">return</span> -1</pre>
           </div>
         </div>
 
-        <p class="thesis anim">
-          Em todos os casos, a operação inválida <span class="coral">não altera o estoque nem regrava o arquivo.</span>
-        </p>
+        <ul class="why anim">
+          <li><b>Tradução direta</b><span>Mesma assinatura e mesmo retorno do contrato combinado pelos três na Entrega 3.</span></li>
+          <li><b>Custo O(n)</b><span>Melhor caso: 1 comparação. Pior caso (não acha): n. Com n ≤ 100, no máximo 100.</span></li>
+          <li class="warn"><b>A armadilha do −1</b><span>Em Python, <code>produtos[-1]</code> é o último item. Se alguém esquecer o <code>== -1</code>, altera o produto errado sem erro nenhum.</span></li>
+          <li><b>Existe busca O(1)</b><span><code>armazenamento.buscar</code> usa o dicionário. A sequencial ficou por fidelidade ao contrato; o mais idiomático seria devolver o produto ou <code>None</code>.</span></li>
+        </ul>
       </div>
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">08 — 12</span>
+        <span class="page">08 — 14</span>
       </footer>
     </section>
 
-    <!-- 09 · consultas e relatório -->
+    <!-- 09 · movimentação -->
     <section
       class="clip slide"
-      id="consultas"
-      data-composition-id="consultas"
-      data-label="Consultas e relatório"
+      id="movimentacao"
+      data-composition-id="movimentacao"
+      data-label="Entrada e saída"
       data-start="240"
       data-duration="30"
       data-width="1920"
       data-height="1080"
     >
       <header>
-        <p class="kicker anim"><span class="spike">✱</span> Módulos 3 e 4 · Consultas e relatório <span class="who">Patrick</span></p>
-        <h2 class="title anim">Saber o que tem e o que repor</h2>
+        <p class="kicker anim"><span class="spike">✱</span> Módulo 2 · Movimentações <span class="who">Agnaldo</span></p>
+        <h2 class="title anim">O saldo nunca fica negativo</h2>
       </header>
 
-      <div class="body split">
-        <div class="anim">
-          <ul class="facts" style="margin-top: 0">
-            <li><b>Listar</b><span>Mostra todos os produtos com quantidade e status.</span></li>
-            <li><b>Consultar</b><span>Por código (busca sequencial) ou pelo nome exato.</span></li>
-            <li><b>Relatório</b><span>Percorre a lista e mostra só quem está abaixo do mínimo.</span></li>
-          </ul>
+      <div class="body cs">
+        <div class="code tight anim">
+          <div class="code-bar"><span>src/estoque.py</span><span>Estoque.registrar_saida</span></div>
+          <pre>produtos = self.__armazenamento.produtos
+<span class="kw">try</span>:
+    codigo_produto = int(input(<span class="ok">"Código do produto: "</span>))
+<span class="kw">except</span> (ValueError, EOFError):
+    print(<span class="ok">"Código inválido"</span>)
+    <span class="kw">return</span> <span class="dim">False</span>
+posicao = buscar_produto(produtos, codigo_produto)
+<span class="kw">if</span> posicao == -1:
+    print(<span class="ok">"Produto não encontrado"</span>)
+    <span class="kw">return</span> <span class="dim">False</span>
+<span class="cm"># … lê quantidade_saida; recusa texto e valores &lt;= 0</span>
+produto = produtos[posicao]
+<span class="kw">if</span> quantidade_saida &gt; produto.quantidade_atual:
+    print(<span class="ok">"Quantidade insuficiente para esta saída"</span>)
+    <span class="kw">return</span> <span class="dim">False</span>
+produto.quantidade_atual -= quantidade_saida
+self.__armazenamento.salvar()
+print(<span class="ok">"Saída registrada com sucesso"</span>)
+exibir_produto(produto)
+<span class="kw">return</span> <span class="dim">True</span></pre>
+        </div>
 
-          <div class="code" style="margin-top: 34px">
-            <div class="code-bar"><span>src/consultas.py</span><span>exibir_produto</span></div>
+        <ul class="why anim">
+          <li><b>Invariante: <code>quantidade_atual ≥ 0</code></b><span>A entrada só soma valores &gt; 0. A saída só subtrai depois de conferir o saldo.</span></li>
+          <li><b>Por que o <code>-=</code> vale</b><span>A lista é nova, mas o <code>produto</code> é o mesmo objeto do dicionário. Alterar aqui altera o estoque, e <code>salvar()</code> grava.</span></li>
+          <li><b>Entrada é o espelho</b><span>Mesmo roteiro, sem a checagem de saldo e com <code>+=</code>.</span></li>
+          <li class="warn"><b>Ponto fraco</b><span>Entrada e saída repetem cerca de 20 linhas de leitura e validação. Dá para extrair numa função (próximos passos).</span></li>
+        </ul>
+      </div>
+
+      <footer class="footer">
+        <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
+        <span class="page">09 — 14</span>
+      </footer>
+    </section>
+
+    <!-- 10 · consultas -->
+    <section
+      class="clip slide"
+      id="consultas"
+      data-composition-id="consultas"
+      data-label="Consultas"
+      data-start="270"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <header>
+        <p class="kicker anim"><span class="spike">✱</span> Módulo 3 · Consultas <span class="who">Patrick</span></p>
+        <h2 class="title anim">Um import fora do lugar, de propósito</h2>
+      </header>
+
+      <div class="body cs">
+        <div class="code tight anim">
+          <div class="code-bar"><span>src/consultas.py</span><span>consultar_produto</span></div>
+          <pre><span class="kw">def</span> consultar_produto(produtos):
+    <span class="kw">from</span> estoque <span class="kw">import</span> buscar_produto
+
+    tipo_busca = input(<span class="ok">"Buscar por: 1 - Código  2 - Nome: "</span>).strip()
+    <span class="kw">if</span> tipo_busca == <span class="ok">"1"</span>:
+        <span class="cm"># … lê o código</span>
+        posicao = buscar_produto(produtos, codigo)
+        <span class="kw">if</span> posicao == -1:
+            print(<span class="ok">"Produto não encontrado"</span>)
+        <span class="kw">else</span>:
+            exibir_produto(produtos[posicao])
+    <span class="kw">elif</span> tipo_busca == <span class="ok">"2"</span>:
+        nome = input(<span class="ok">"Nome do produto: "</span>).strip()
+        encontrou = <span class="dim">False</span>
+        <span class="kw">for</span> produto <span class="kw">in</span> produtos:
+            <span class="kw">if</span> produto.nome_produto == nome:
+                exibir_produto(produto)
+                encontrou = <span class="dim">True</span>
+        <span class="kw">if not</span> encontrou:
+            print(<span class="ok">"Produto não encontrado"</span>)</pre>
+        </div>
+
+        <ul class="why anim">
+          <li><b>Import dentro da função</b><span><code>estoque.py</code> importa <code>exibir_produto</code> daqui. Importar <code>buscar_produto</code> no topo criaria um ciclo; o import local só roda na chamada.</span></li>
+          <li><b>Nome não é chave</b><span>Por isso o laço não para no primeiro: mostra todos os produtos com aquele nome.</span></li>
+          <li class="warn"><b>Comparação exata</b><span>“mouse usb” não acha “Mouse USB”. Melhoria: <code>casefold()</code> e <code>in</code>.</span></li>
+          <li><b>Reuso da regra de negócio</b><span>Por código, a consulta usa a mesma <code>buscar_produto</code> das movimentações.</span></li>
+        </ul>
+      </div>
+
+      <footer class="footer">
+        <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
+        <span class="page">10 — 14</span>
+      </footer>
+    </section>
+
+    <!-- 11 · relatório e complexidade -->
+    <section
+      class="clip slide"
+      id="relatorio"
+      data-composition-id="relatorio"
+      data-label="Relatório e custos"
+      data-start="300"
+      data-duration="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <header>
+        <p class="kicker anim"><span class="spike">✱</span> Módulo 4 · Relatório e complexidade <span class="who">Patrick</span></p>
+        <h2 class="title anim">Uma passada e o custo de cada operação</h2>
+      </header>
+
+      <div class="body cs">
+        <div class="anim">
+          <div class="code">
+            <div class="code-bar"><span>src/consultas.py</span><span>relatorio_estoque_baixo</span></div>
+            <pre><span class="kw">def</span> relatorio_estoque_baixo(produtos):
+    print(<span class="ok">"===== RELATÓRIO DE ESTOQUE BAIXO ====="</span>)
+    total_baixo = 0
+    <span class="kw">for</span> produto <span class="kw">in</span> produtos:
+        <span class="kw">if</span> produto.quantidade_atual &lt; produto.quantidade_minima:
+            exibir_produto(produto)
+            total_baixo += 1
+    <span class="kw">if</span> total_baixo == 0:
+        print(<span class="ok">"Nenhum produto com estoque baixo."</span>)</pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>src/consultas.py</span><span>exibir_produto · a regra do status</span></div>
             <pre><span class="kw">if</span> produto.quantidade_atual &lt; produto.quantidade_minima:
     print(<span class="ok">"Status: Estoque Baixo / Necessidade de Reposição"</span>)
 <span class="kw">else</span>:
@@ -1357,169 +1332,165 @@ self.__armazenamento.salvar()</pre>
           </div>
         </div>
 
-        <div class="code anim" aria-label="Saída do relatório de estoque baixo">
-          <div class="code-bar"><span>opção 7</span><span>saída real</span></div>
-          <pre><span class="kw">===== RELATÓRIO DE ESTOQUE BAIXO =====</span>
-Código: 102
-Nome: Mouse USB
-Quantidade atual: 3
-Quantidade mínima: 10
-<span class="kw">Status: Estoque Baixo / Necessidade de Reposição</span>
-<span class="dim">------------------------------</span>
-Código: 104
-Nome: Caneta Azul
-Quantidade atual: 0
-Quantidade mínima: 15
-<span class="kw">Status: Estoque Baixo / Necessidade de Reposição</span></pre>
+        <div class="anim">
+          <table class="cx">
+            <thead><tr><th>Operação</th><th style="text-align: right">Custo</th></tr></thead>
+            <tbody>
+              <tr><td>buscar (dicionário)</td><td>O(1)</td></tr>
+              <tr><td>buscar_produto (lista)</td><td>O(n)</td></tr>
+              <tr><td>consultar por nome</td><td>O(n)</td></tr>
+              <tr><td>listar · relatório</td><td>O(n)</td></tr>
+              <tr><td>cadastrar · remover</td><td>O(1) + salvar</td></tr>
+              <tr><td>entrada · saída</td><td>O(n) + salvar</td></tr>
+              <tr><td class="hi">salvar · carregar</td><td class="hi">O(n) em disco</td></tr>
+            </tbody>
+          </table>
+          <p class="cx-note">Com n ≤ 100, o gargalo é o <span class="coral">disco</span>, não a busca.</p>
         </div>
       </div>
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">09 — 12</span>
+        <span class="page">11 — 14</span>
       </footer>
     </section>
 
-    <!-- 10 · testes -->
+    <!-- 12 · testes -->
     <section
       class="clip slide"
       id="testes"
       data-composition-id="testes"
       data-label="Testes"
-      data-start="270"
+      data-start="330"
       data-duration="30"
       data-width="1920"
       data-height="1080"
     >
       <header>
-        <p class="kicker anim"><span class="spike">✱</span> Testes realizados <span class="who">Patrick</span></p>
-        <h2 class="title anim">Doze cenários, doze aprovados</h2>
+        <p class="kicker anim"><span class="spike">✱</span> Testes <span class="who">Agnaldo</span></p>
+        <h2 class="title anim">O programa real, com entradas roteirizadas</h2>
       </header>
 
-      <div class="body">
-        <div class="stats anim">
-          <div class="stat">
-            <div class="fig">3</div>
-            <span class="unit">normais</span>
-            <p class="cap">Cadastro, entrada e saída com saldo.</p>
+      <div class="body tests">
+        <div class="anim">
+          <div class="code">
+            <div class="code-bar"><span>teste 7 · saída maior que o saldo</span><span>execução real</span></div>
+            <pre><span class="dim">$</span> printf <span class="ok">'4\n102\n50\n0\n'</span> | python src/main.py
+<span class="dim">…</span>
+Escolha uma opção: Código do produto: Quantidade de saída:
+<span class="kw">Quantidade insuficiente para esta saída</span>
+<span class="dim">…</span>
+Escolha uma opção: Encerrando o sistema...
+
+<span class="dim">$</span> git diff --stat dados/
+<span class="cm"># (vazio: o CSV não mudou)</span></pre>
           </div>
-          <div class="stat">
-            <div class="fig">3</div>
-            <span class="unit">alternativos</span>
-            <p class="cap">Consulta por nome, relatório e listagem.</p>
-          </div>
-          <div class="stat">
-            <div class="fig">6</div>
-            <span class="unit">excepcionais</span>
-            <p class="cap">Entradas inválidas e saldo insuficiente.</p>
-          </div>
-          <div class="stat">
-            <div class="fig coral">12/12</div>
-            <span class="unit">aprovados</span>
-            <p class="cap">O CSV final bate com a listagem.</p>
-          </div>
+          <p class="note">
+            Cada linha do <code>printf</code> responde a um <code>input()</code>: opção 4, produto 102,
+            quantidade 50, sair. O Mouse USB tem saldo 3.
+          </p>
         </div>
 
-        <table class="cases anim">
-          <thead>
-            <tr><th>#</th><th>Cenário</th><th>Resultado</th><th style="text-align: right">Situação</th></tr>
-          </thead>
-          <tbody>
-            <tr><td>02</td><td>Entrada de 10 no produto 101</td><td class="r">Quantidade vai de 12 para 22</td><td class="ok">aprovado</td></tr>
-            <tr><td>07</td><td>Saída de 50 com saldo 3</td><td class="r">Bloqueada; saldo continua 3</td><td class="ok">aprovado</td></tr>
-            <tr><td>08</td><td>Quantidade “abc”</td><td class="r">“Quantidade inválida”</td><td class="ok">aprovado</td></tr>
-            <tr><td>10</td><td>Cadastro com código 101 repetido</td><td class="r">“Produto já cadastrado”</td><td class="ok">aprovado</td></tr>
-          </tbody>
-        </table>
+        <div class="anim">
+          <div class="stats">
+            <div class="stat"><div class="fig">3</div><span class="unit">normais</span><p class="cap">Cadastro, entrada, saída.</p></div>
+            <div class="stat"><div class="fig">3</div><span class="unit">alternativos</span><p class="cap">Busca por nome, relatório, listagem.</p></div>
+            <div class="stat"><div class="fig">6</div><span class="unit">excepcionais</span><p class="cap">“abc”, negativos, repetido, inexistente.</p></div>
+            <div class="stat"><div class="fig coral">12/12</div><span class="unit">aprovados</span><p class="cap">E o CSV final bate com a listagem.</p></div>
+          </div>
+          <p class="note">Manuais, sem framework de testes: automatizar é o próximo passo.</p>
+        </div>
       </div>
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">10 — 12</span>
+        <span class="page">12 — 14</span>
       </footer>
     </section>
 
-    <!-- 11 · limitações e próximos passos -->
+    <!-- 13 · próximos passos -->
     <section
       class="clip slide"
       id="proximos"
       data-composition-id="proximos"
       data-label="Próximos passos"
-      data-start="300"
+      data-start="360"
       data-duration="30"
       data-width="1920"
       data-height="1080"
     >
       <header>
-        <p class="kicker anim"><span class="spike">✱</span> Limitações e próximos passos <span class="who">Patrick</span></p>
-        <h2 class="title anim">O que vem depois</h2>
+        <p class="kicker anim"><span class="spike">✱</span> Próximos passos <span class="who">Eduardo</span></p>
+        <h2 class="title anim">O que mudaríamos no código</h2>
       </header>
 
-      <div class="body two">
-        <div class="anim">
-          <p class="label">Hoje o sistema não tem</p>
-          <ul class="dash">
-            <li>Histórico das movimentações (data, tipo, quem)</li>
-            <li>Busca parcial por nome nem filtro por categoria</li>
-            <li>Edição de produto depois do cadastro</li>
-            <li>Acesso simultâneo ao arquivo</li>
-            <li>Interface além do terminal</li>
-            <li>Testes automatizados</li>
-          </ul>
-        </div>
+      <div class="body cs">
+        <ol class="steps anim">
+          <li><div><b>Tirar a duplicação</b><span>Um <code>ler_inteiro()</code> para cadastro, entrada e saída; entrada e saída viram um só <code>_movimentar()</code>.</span></div></li>
+          <li><div><b>Escrita atômica</b><span>Gravar num <code>.tmp</code> e trocar com <code>replace()</code>: o arquivo nunca fica pela metade.</span></div></li>
+          <li><div><b>Histórico de movimentações</b><span>Uma <code>@dataclass Movimentacao</code> com data, tipo e quantidade, num arquivo próprio.</span></div></li>
+          <li><div><b>SQLite sem mexer no <code>Estoque</code></b><span>Outra classe com <code>carregar</code>, <code>salvar</code> e <code>buscar</code>. Só a linha de montagem do <code>main.py</code> muda.</span></div></li>
+          <li><div><b>Testes com pytest</b><span>Os métodos já devolvem <code>True</code>/<code>False</code>; <code>monkeypatch</code> simula o <code>input()</code>.</span></div></li>
+        </ol>
 
         <div class="anim">
-          <p class="label">Próximos passos possíveis</p>
-          <ol class="steps">
-            <li><div><b>Histórico de movimentações</b><span>Data, hora, tipo e responsável; relatório por período.</span></div></li>
-            <li><div><b>Banco de dados SQLite</b><span>Tabelas produto e movimentacao, consultas SQL, sem limite fixo.</span></div></li>
-            <li><div><b>Testes automatizados</b><span>unittest ou pytest para os 12 cenários.</span></div></li>
-            <li><div><b>Busca melhor e ordenação</b><span>Nome parcial, sem diferenciar maiúsculas; ordenar por quantidade.</span></div></li>
-            <li><div><b>Interface gráfica ou web</b><span>E exportação de relatórios em PDF ou Excel.</span></div></li>
-          </ol>
+          <p class="label proposal">Proposta · não está no código</p>
+          <div class="code">
+            <div class="code-bar"><span>ler_inteiro</span><span>remove ~40 linhas</span></div>
+            <pre><span class="kw">def</span> ler_inteiro(mensagem):
+    <span class="kw">try</span>:
+        <span class="kw">return</span> int(input(mensagem))
+    <span class="kw">except</span> (ValueError, EOFError):
+        <span class="kw">return</span> <span class="dim">None</span></pre>
+          </div>
+          <div class="code">
+            <div class="code-bar"><span>salvar atômico</span><span>pathlib</span></div>
+            <pre><span class="kw">def</span> salvar(self):
+    tmp = self.caminho.with_suffix(<span class="ok">".tmp"</span>)
+    <span class="kw">with</span> tmp.open(<span class="ok">"w"</span>, …) <span class="kw">as</span> arquivo:
+        <span class="cm"># … mesmo código de hoje</span>
+    tmp.replace(self.caminho)</pre>
+          </div>
         </div>
       </div>
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">11 — 12</span>
+        <span class="page">13 — 14</span>
       </footer>
     </section>
 
-    <!-- 12 · encerramento -->
+    <!-- 14 · encerramento -->
     <section
       class="clip slide"
       id="encerramento"
       data-composition-id="encerramento"
       data-label="Encerramento"
-      data-start="330"
+      data-start="390"
       data-duration="30"
       data-width="1920"
       data-height="1080"
     >
       <div class="close">
         <p class="kicker anim"><span class="spike">✱</span> Conclusão</p>
-        <h2 class="close-title anim">Objetivos alcançados</h2>
-        <p class="close-lead anim">
-          O sistema cadastra, consulta, movimenta, bloqueia saídas inválidas, avisa o estoque baixo
-          e guarda os dados entre as execuções. No caminho, aplicamos o que a disciplina pediu:
-        </p>
-        <div class="chips anim">
-          <span>variáveis e tipos</span>
-          <span>condicionais</span>
-          <span>laços</span>
-          <span>listas e dicionários</span>
-          <span>modularização</span>
-          <span>arquivos</span>
-          <span>tratamento de exceções</span>
-          <span>classes e encapsulamento</span>
+        <h2 class="close-title anim">Cada conceito tem um endereço</h2>
+        <div class="map anim">
+          <div>Condicionais <code>cadastrar_produto</code></div>
+          <div>Laços <code>buscar_produto</code></div>
+          <div>Seleção múltipla <code>match · main.py</code></div>
+          <div>Registro <code>Produto</code></div>
+          <div>Dicionário <code>ArmazenamentoCSV</code></div>
+          <div>Lista <code>estoque.produtos</code></div>
+          <div>Arquivos <code>csv · pathlib</code></div>
+          <div>Exceções <code>try/except · raise</code></div>
+          <div>Encapsulamento <code>__produtos</code></div>
         </div>
         <p class="ask anim">Obrigado. Perguntas?</p>
       </div>
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">12 — 12</span>
+        <span class="page">14 — 14</span>
       </footer>
     </section>
 
@@ -1547,13 +1518,15 @@ Quantidade mínima: 15
       const sceneIds = [
         "abertura",
         "problema",
-        "solucao",
-        "modulos",
-        "arquitetura",
-        "persistencia",
-        "movimentacoes",
-        "garantia",
+        "estrutura",
+        "programa",
+        "memoria",
+        "disco",
+        "cadastro",
+        "busca",
+        "movimentacao",
         "consultas",
+        "relatorio",
         "testes",
         "proximos",
         "encerramento",
