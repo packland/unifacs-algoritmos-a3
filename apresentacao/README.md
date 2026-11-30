@@ -1,6 +1,6 @@
 # Apresentação final — Sistema de Controle de Estoque
 
-Deck de 14 slides (16:9) para ~15 minutos, focado no código: cada tela técnica
+Deck de 13 slides (16:9) para ~15 minutos, focado no código: cada tela técnica
 mostra o trecho real de `src/` à esquerda e as decisões de projeto à direita
 (por que assim, quanto custa, onde é fraco). Base: `docs/relatorio-final.md`.
 
@@ -15,11 +15,10 @@ mostra o trecho real de `src/` à esquerda e as decisões de projeto à direita
 | 7 | Cadastro | cláusulas de guarda | Eduardo | ~1min15 |
 | 8 | Busca sequencial | pseudocódigo × Python, armadilha do −1 | Agnaldo | ~1min15 |
 | 9 | Entrada e saída | invariante do saldo | Agnaldo | ~1min15 |
-| 10 | Consultas | import local contra ciclo | Patrick | ~1min15 |
-| 11 | Relatório e complexidade | tabela O(1)/O(n) | Patrick | ~1min15 |
-| 12 | Testes | método + os 12 cenários (entrada → esperado) | Agnaldo | ~1min15 |
-| 13 | Próximos passos | SQLite, pytest, ambientes dev/prod, CI | Eduardo | ~1min30 |
-| 14 | Conclusão | conceito → onde está no código | Todos | ~45s |
+| 10 | Relatório e complexidade | tabela O(1)/O(n) | Patrick | ~1min15 |
+| 11 | Testes | método + os 12 cenários (entrada → esperado) | Agnaldo | ~1min15 |
+| 12 | Próximos passos | SQLite, pytest, ambientes dev/prod, CI | Eduardo | ~1min30 |
+| 13 | Conclusão | conceito → onde está no código | Todos | ~45s |
 
 A divisão de quem fala é uma sugestão; as notas de cada tela (com perguntas
 prováveis) ficam no bloco `application/hyperframes-slideshow+json` do `index.html`.
@@ -46,6 +45,6 @@ Meet/Zoom.
 
 ## Arquivos
 
-- `index.html` — os 14 slides, estilos, notas e o passador do modo direto.
+- `index.html` — os 13 slides, estilos, notas e o passador do modo direto.
 - `assets/fonts/` — EB Garamond, Inter e JetBrains Mono (com as licenças OFL).
 - `vendor/` — GSAP e o runtime do HyperFrames, para funcionar offline.

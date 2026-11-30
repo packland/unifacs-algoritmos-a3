@@ -723,7 +723,7 @@
         "slides": [
           {
             "sceneId": "abertura",
-            "notes": "PATRICK (~30s). Apresentar o trabalho e a equipe. Avisar o formato: uma tela de contexto e depois o código, módulo por módulo, com o porquê de cada escolha. Ordem: Patrick abre, Eduardo mostra a base (menu, dados, cadastro), Agnaldo as movimentações, Patrick as consultas, e fechamos com testes e próximos passos."
+            "notes": "PATRICK (~30s). Apresentar o trabalho e a equipe. Avisar o formato: uma tela de contexto e depois o código, módulo por módulo, com o porquê de cada escolha. Ordem: Patrick abre, Eduardo mostra a base (menu, dados, cadastro), Agnaldo as movimentações, Patrick o relatório, e fechamos com testes e próximos passos."
           },
           {
             "sceneId": "problema",
@@ -758,10 +758,6 @@
             "notes": "AGNALDO (~1min15). A invariante é quantidade_atual >= 0. A saída só subtrai depois de conferir o saldo. Como a lista tem os mesmos objetos do dicionário, o -= altera o estoque e o salvar() grava. Autocrítica: entrada e saída repetem a leitura e a validação; isso vira refatoração nos próximos passos. Passar para o Patrick."
           },
           {
-            "sceneId": "consultas",
-            "notes": "PATRICK (~1min15). Destaque técnico: o import dentro da função. estoque.py importa exibir_produto de consultas.py; se consultas.py importasse buscar_produto no topo, os dois módulos dependeriam um do outro na carga (import circular). O import local só roda quando a função é chamada. Busca por nome percorre tudo, porque nome não é chave e pode repetir; a comparação é exata."
-          },
-          {
             "sceneId": "relatorio",
             "notes": "PATRICK (~1min15). Relatório: um laço, uma condição, um contador; uma passada só. exibir_produto concentra a regra do status, reaproveitada em todo lugar. Tabela de custos: com n ≤ 100, o gargalo real é o disco (salvar reescreve tudo), não a busca. Passar para o Agnaldo."
           },
@@ -786,11 +782,11 @@
       data-composition-id="programa"
       data-root="true"
       data-start="0"
-      data-duration="420"
+      data-duration="390"
       data-width="1920"
       data-height="1080"
     >
-    <!-- 01 · abertura -->
+    <!-- 1 · abertura -->
     <section
       class="clip slide"
       id="abertura"
@@ -820,11 +816,11 @@
 
       <footer class="footer">
         <span>Salvador · 2026</span>
-        <span class="page">01 — 14</span>
+        <span class="page">01 — 13</span>
       </footer>
     </section>
 
-    <!-- 02 · problema e solução -->
+    <!-- 2 · problema e solução -->
     <section
       class="clip slide"
       id="problema"
@@ -874,11 +870,11 @@
 
       <footer class="footer">
         <span></span>
-        <span class="page">02 — 14</span>
+        <span class="page">02 — 13</span>
       </footer>
     </section>
 
-    <!-- 03 · estrutura -->
+    <!-- 3 · estrutura -->
     <section
       class="clip slide"
       id="estrutura"
@@ -952,11 +948,11 @@
 
       <footer class="footer">
         <span></span>
-        <span class="page">03 — 14</span>
+        <span class="page">03 — 13</span>
       </footer>
     </section>
 
-    <!-- 04 · main.py -->
+    <!-- 4 · main.py -->
     <section
       class="clip slide"
       id="programa"
@@ -1008,11 +1004,11 @@
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">04 — 14</span>
+        <span class="page">04 — 13</span>
       </footer>
     </section>
 
-    <!-- 05 · dados na memória -->
+    <!-- 5 · dados na memória -->
     <section
       class="clip slide"
       id="memoria"
@@ -1065,11 +1061,11 @@
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">05 — 14</span>
+        <span class="page">05 — 13</span>
       </footer>
     </section>
 
-    <!-- 06 · disco -->
+    <!-- 6 · disco -->
     <section
       class="clip slide"
       id="disco"
@@ -1119,11 +1115,11 @@
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">06 — 14</span>
+        <span class="page">06 — 13</span>
       </footer>
     </section>
 
-    <!-- 07 · cadastro -->
+    <!-- 7 · cadastro -->
     <section
       class="clip slide"
       id="cadastro"
@@ -1175,11 +1171,11 @@ print(<span class="ok">"Produto cadastrado com sucesso"</span>)
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">07 — 14</span>
+        <span class="page">07 — 13</span>
       </footer>
     </section>
 
-    <!-- 08 · busca sequencial -->
+    <!-- 8 · busca sequencial -->
     <section
       class="clip slide"
       id="busca"
@@ -1228,11 +1224,11 @@ print(<span class="ok">"Produto cadastrado com sucesso"</span>)
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">08 — 14</span>
+        <span class="page">08 — 13</span>
       </footer>
     </section>
 
-    <!-- 09 · movimentação -->
+    <!-- 9 · movimentação -->
     <section
       class="clip slide"
       id="movimentacao"
@@ -1283,72 +1279,17 @@ exibir_produto(produto)
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">09 — 14</span>
+        <span class="page">09 — 13</span>
       </footer>
     </section>
 
-    <!-- 10 · consultas -->
-    <section
-      class="clip slide"
-      id="consultas"
-      data-composition-id="consultas"
-      data-label="Consultas"
-      data-start="270"
-      data-duration="30"
-      data-width="1920"
-      data-height="1080"
-    >
-      <header>
-        <p class="kicker anim"><span class="spike">✱</span> Módulo 3 · Consultas <span class="who">Patrick</span></p>
-        <h2 class="title anim">Um import fora do lugar, de propósito</h2>
-      </header>
-
-      <div class="body cs">
-        <div class="code tight anim">
-          <div class="code-bar"><span>src/consultas.py</span><span>consultar_produto</span></div>
-          <pre><span class="kw">def</span> consultar_produto(produtos):
-    <span class="kw">from</span> estoque <span class="kw">import</span> buscar_produto
-
-    tipo_busca = input(<span class="ok">"Buscar por: 1 - Código  2 - Nome: "</span>).strip()
-    <span class="kw">if</span> tipo_busca == <span class="ok">"1"</span>:
-        <span class="cm"># … lê o código</span>
-        posicao = buscar_produto(produtos, codigo)
-        <span class="kw">if</span> posicao == -1:
-            print(<span class="ok">"Produto não encontrado"</span>)
-        <span class="kw">else</span>:
-            exibir_produto(produtos[posicao])
-    <span class="kw">elif</span> tipo_busca == <span class="ok">"2"</span>:
-        nome = input(<span class="ok">"Nome do produto: "</span>).strip()
-        encontrou = <span class="dim">False</span>
-        <span class="kw">for</span> produto <span class="kw">in</span> produtos:
-            <span class="kw">if</span> produto.nome_produto == nome:
-                exibir_produto(produto)
-                encontrou = <span class="dim">True</span>
-        <span class="kw">if not</span> encontrou:
-            print(<span class="ok">"Produto não encontrado"</span>)</pre>
-        </div>
-
-        <ul class="why anim">
-          <li><b>Import dentro da função</b><span><code>estoque.py</code> importa <code>exibir_produto</code> daqui. Importar <code>buscar_produto</code> no topo criaria um ciclo; o import local só roda na chamada.</span></li>
-          <li><b>Nome não é chave</b><span>Por isso o laço não para no primeiro: mostra todos os produtos com aquele nome.</span></li>
-          <li class="warn"><b>Comparação exata</b><span>“mouse usb” não acha “Mouse USB”. Melhoria: <code>casefold()</code> e <code>in</code>.</span></li>
-          <li><b>Reuso da regra de negócio</b><span>Por código, a consulta usa a mesma <code>buscar_produto</code> das movimentações.</span></li>
-        </ul>
-      </div>
-
-      <footer class="footer">
-        <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">10 — 14</span>
-      </footer>
-    </section>
-
-    <!-- 11 · relatório e complexidade -->
+    <!-- 10 · relatório e complexidade -->
     <section
       class="clip slide"
       id="relatorio"
       data-composition-id="relatorio"
       data-label="Relatório e custos"
-      data-start="300"
+      data-start="270"
       data-duration="30"
       data-width="1920"
       data-height="1080"
@@ -1400,17 +1341,17 @@ exibir_produto(produto)
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">11 — 14</span>
+        <span class="page">10 — 13</span>
       </footer>
     </section>
 
-    <!-- 12 · testes -->
+    <!-- 11 · testes -->
     <section
       class="clip slide"
       id="testes"
       data-composition-id="testes"
       data-label="Testes"
-      data-start="330"
+      data-start="300"
       data-duration="30"
       data-width="1920"
       data-height="1080"
@@ -1450,17 +1391,17 @@ exibir_produto(produto)
 
       <footer class="footer">
         <span></span>
-        <span class="page">12 — 14</span>
+        <span class="page">11 — 13</span>
       </footer>
     </section>
 
-    <!-- 13 · próximos passos -->
+    <!-- 12 · próximos passos -->
     <section
       class="clip slide"
       id="proximos"
       data-composition-id="proximos"
       data-label="Próximos passos"
-      data-start="360"
+      data-start="330"
       data-duration="30"
       data-width="1920"
       data-height="1080"
@@ -1506,17 +1447,17 @@ exibir_produto(produto)
 
       <footer class="footer">
         <span></span>
-        <span class="page">13 — 14</span>
+        <span class="page">12 — 13</span>
       </footer>
     </section>
 
-    <!-- 14 · encerramento -->
+    <!-- 13 · encerramento -->
     <section
       class="clip slide"
       id="encerramento"
       data-composition-id="encerramento"
       data-label="Encerramento"
-      data-start="390"
+      data-start="360"
       data-duration="30"
       data-width="1920"
       data-height="1080"
@@ -1540,7 +1481,7 @@ exibir_produto(produto)
 
       <footer class="footer">
         <span>Eduardo Santos do Nascimento · Agnaldo Júnior · Patrick Silva</span>
-        <span class="page">14 — 14</span>
+        <span class="page">13 — 13</span>
       </footer>
     </section>
 
@@ -1575,7 +1516,6 @@ exibir_produto(produto)
         "cadastro",
         "busca",
         "movimentacao",
-        "consultas",
         "relatorio",
         "testes",
         "proximos",
